@@ -831,7 +831,7 @@ export function VideoAnnotator({ src, poster, onAnnotationsChange, className }: 
                   className={cx(
                     "rounded-full border px-2 py-1 text-[11px] font-medium transition-colors",
                     activeTool === tool
-                      ? "border-accent bg-accent text-white"
+                      ? "border-accent-solid bg-accent-solid text-white"
                       : "border-border text-foreground hover:border-accent hover:text-accent",
                   )}
                 >

@@ -7,6 +7,7 @@
 // public/flight-coverage-samples/2806-prado-flight2/manifest.json's
 // provenance note and docs/components/flight-coverage-analyzer.md).
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { FlightCoverageAnalyzer } from "@/components/FlightCoverageAnalyzer";
 import type { FlightPass } from "@/components/FlightCoverageAnalyzer";
 import lowPass from "@/public/flight-coverage-samples/2806-prado-flight2/low-pass.json";
@@ -33,8 +34,14 @@ const passes: FlightPass[] = [
 
 export default function FlightCoverageAnalyzerShowcasePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["flight-coverage-analyzer"].category}
+        dataBadge={CATALOG_BY_SLUG["flight-coverage-analyzer"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["flight-coverage-analyzer"].controlsHint}
+        install={CATALOG_BY_SLUG["flight-coverage-analyzer"].installCmd}
+        componentPath={CATALOG_BY_SLUG["flight-coverage-analyzer"].componentPath}
+        docHref={CATALOG_BY_SLUG["flight-coverage-analyzer"].docHref}
         title="FlightCoverageAnalyzer"
         description="Judges whether nadir drone passes constitute a photogrammetrically valid capture — a real multi-line grid with adequate side overlap, or a single wide-altitude pass whose footprint covers the target — with a green/amber/red verdict instead of eyeballing a flight map."
         demo={

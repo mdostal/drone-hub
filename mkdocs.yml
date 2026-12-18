@@ -1,38 +1,60 @@
-site_name: drone-hub
-site_description: >-
-  Shadcn-style component framework for drone property intelligence — plug-and-play React components with live demos and docs.
+site_name: Drone Hub
+site_description: Copy-paste React component framework for drone property intelligence — maps, 3D meshes, video walkthroughs, and Minecraft terrain exporters.
 site_url: https://mdostal.github.io/drone-hub/
 repo_url: https://github.com/mdostal/drone-hub
 repo_name: mdostal/drone-hub
+
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon-32.png
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
-    - scheme: default
-      primary: deep orange
-      accent: orange
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/weather-night
+        icon: material/brightness-7
         name: Switch to dark mode
-    - scheme: slate
-      primary: deep orange
-      accent: orange
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/weather-sunny
+        icon: material/brightness-4
         name: Switch to light mode
   features:
-    - navigation.top
-    - navigation.sections
     - navigation.instant
+    - navigation.top
     - content.code.copy
     - search.suggest
-    - toc.follow
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.superfences
-  - pymdownx.highlight
-  - tables
-  - toc:
-      permalink: true
-plugins:
-  - search
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/showcase.js
+
+nav:
+  - Home: index.md
+  - Install & Quickstart: quickstart.md
+  - Spatial & 3D:
+      - LayerViewer: components/layer-viewer.md
+      - Model3D: components/model3d.md
+      - LandOverlay: components/land-overlay.md
+      - VoxelTerrain: components/voxel-terrain.md
+      - ContentEngine: components/content-engine.md
+      - MinecraftExport: components/minecraft-export.md
+  - Video & Media:
+      - VideoTour: components/video-tour.md
+      - VideoAnnotator: components/video-annotator.md
+      - TourBuilder: components/tour-builder.md
+      - Gallery: components/gallery.md
+  - Pipeline & Operations:
+      - FlightCoverageAnalyzer: components/flight-coverage-analyzer.md
+      - FileUpload: components/file-upload.md
+      - FileList: components/file-list.md
+      - ProcessingStatus: components/processing-status.md

@@ -10,6 +10,7 @@
 // sequence could read as a real pipeline run to a first-time visitor.
 import { useState } from "react";
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { ProcessingStatus } from "@/components/ProcessingStatus";
 import type { ProcessingStatusValue } from "@/components/ProcessingStatus";
 
@@ -32,8 +33,14 @@ export default function ProcessingStatusShowcasePage() {
   const current = CYCLE[index];
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["processing-status"].category}
+        dataBadge={CATALOG_BY_SLUG["processing-status"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["processing-status"].controlsHint}
+        install={CATALOG_BY_SLUG["processing-status"].installCmd}
+        componentPath={CATALOG_BY_SLUG["processing-status"].componentPath}
+        docHref={CATALOG_BY_SLUG["processing-status"].docHref}
         title="ProcessingStatus"
         description="A typed queued/processing/done/error indicator — presentational only, no polling or websocket logic of its own."
         demo={
@@ -42,7 +49,7 @@ export default function ProcessingStatusShowcasePage() {
             <button
               type="button"
               onClick={() => setIndex((i) => (i + 1) % CYCLE.length)}
-              className="w-fit rounded-full border border-accent bg-accent px-4 py-1.5 text-sm font-medium text-white transition hover:border-accent-dark hover:bg-accent-dark"
+              className="w-fit rounded-full border border-accent-solid bg-accent-solid px-4 py-2 text-sm font-semibold text-white transition hover:border-accent-dark hover:bg-accent-dark"
             >
               Cycle demo state
             </button>

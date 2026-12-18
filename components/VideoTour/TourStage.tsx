@@ -120,13 +120,13 @@ function SpinVideo({ room, poster }: { room: TourRoom; poster?: string }) {
           DoorwayControls (inset-x-0 bottom-20, VideoTour.tsx), and the
           FloorPlanMap minimap (right-3 top-3, VideoTour.tsx) — top-left is
           the one corner nothing else in <VideoTour> renders into. */}
-      <div className="absolute left-3 top-3 flex w-64 max-w-[calc(100%-1.5rem)] flex-col gap-2 rounded-xl border border-border bg-surface/90 p-2 text-xs text-foreground shadow-lg backdrop-blur sm:p-3">
+      <div className="absolute left-3 top-3 flex w-[calc(100%-1.5rem)] max-w-xs flex-col gap-2 rounded-xl border border-border bg-surface/92 p-2.5 text-xs text-foreground shadow-lg backdrop-blur sm:w-64 sm:p-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={togglePlay}
             aria-label={paused ? "Play" : "Pause"}
-            className="rounded-full border border-border px-2 py-1 font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="min-h-[34px] rounded-full border border-border px-2.5 py-1 font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {paused ? "Play" : "Pause"}
           </button>
@@ -134,7 +134,7 @@ function SpinVideo({ room, poster }: { room: TourRoom; poster?: string }) {
             type="button"
             onClick={toggleMute}
             aria-label={muted ? "Unmute" : "Mute"}
-            className="rounded-full border border-border px-2 py-1 font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="min-h-[34px] rounded-full border border-border px-2.5 py-1 font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {muted ? "Unmute" : "Mute"}
           </button>
@@ -165,7 +165,7 @@ function SpinVideo({ room, poster }: { room: TourRoom; poster?: string }) {
               className={cx(
                 "rounded-full border px-2 py-1 font-medium transition-colors",
                 rate === speed
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent-solid bg-accent-solid text-white"
                   : "border-border text-foreground hover:border-accent hover:text-accent",
               )}
             >

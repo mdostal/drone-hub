@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Drone Hub — Design Tokens Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  body { margin:0; font:15px/1.6 'Inter',system-ui,sans-serif; background:#09090b; color:#f4f4f5; }
+  main { max-width:1040px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:32px; letter-spacing:-0.02em; margin:0 0 8px; }
+  h2 { font-size:20px; margin:36px 0 14px; border-bottom:1px solid #27272a; padding-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+  .tok { background:#131316; border:1px solid #27272a; border-radius:10px; overflow:hidden; }
+  .sw { height:68px; }
+  .info { padding:10px 12px; font-size:12px; }
+  .name { font:600 12px/1.3 'JetBrains Mono',monospace; color:#f4f4f5; }
+  .val { font:400 12px/1.3 'JetBrains Mono',monospace; color:#a1a1aa; margin-top:2px; }
+  .row { display:flex; align-items:center; gap:14px; padding:8px 0; border-bottom:1px solid #27272a; }
+  .box { background:#c2410c; height:20px; border-radius:4px; }
+  pre { background:#131316; border:1px solid #27272a; border-radius:10px; padding:16px; overflow-x:auto; font:12px/1.5 'JetBrains Mono',monospace; color:#e4e4e7; }
+  details { margin-top:24px; }
+  summary { cursor:pointer; font-weight:600; color:#f97316; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Drone Hub — W3C Design Tokens</h1>
+  <p style="color:#a1a1aa;">Live preview generated from <code>.pHive/brand/tokens.json</code> and wired into <code>app/globals.css</code>.</p>
+  <h2>Color Tokens</h2>
+  <div class="grid">
+    <div class="tok"><div class="sw" style="background:#c2410c"></div><div class="info"><div class="name">color.brand.primary</div><div class="val">#c2410c</div></div></div>
+    <div class="tok"><div class="sw" style="background:#9a3412"></div><div class="info"><div class="name">color.brand.primaryDark</div><div class="val">#9a3412</div></div></div>
+    <div class="tok"><div class="sw" style="background:#f97316"></div><div class="info"><div class="name">color.brand.primaryGlow</div><div class="val">#f97316</div></div></div>
+    <div class="tok"><div class="sw" style="background:#0f766e"></div><div class="info"><div class="name">color.brand.secondary</div><div class="val">#0f766e</div></div></div>
+    <div class="tok"><div class="sw" style="background:#2dd4bf"></div><div class="info"><div class="name">color.brand.secondaryGlow</div><div class="val">#2dd4bf</div></div></div>
+    <div class="tok"><div class="sw" style="background:#09090b;border-bottom:1px solid #27272a"></div><div class="info"><div class="name">surface.dark.background</div><div class="val">#09090b</div></div></div>
+    <div class="tok"><div class="sw" style="background:#131316;border-bottom:1px solid #27272a"></div><div class="info"><div class="name">surface.dark.card</div><div class="val">#131316</div></div></div>
+    <div class="tok"><div class="sw" style="background:#f8f9fa;border-bottom:1px solid #e2e8f0"></div><div class="info"><div class="name">surface.light.background</div><div class="val">#f8f9fa</div></div></div>
+    <div class="tok"><div class="sw" style="background:#ffffff;border-bottom:1px solid #e2e8f0"></div><div class="info"><div class="name">surface.light.card</div><div class="val">#ffffff</div></div></div>
+    <div class="tok"><div class="sw" style="background:#4b5563"></div><div class="info"><div class="name">text.light.muted</div><div class="val">#4b5563</div></div></div>
+    <div class="tok"><div class="sw" style="background:#a1a1aa"></div><div class="info"><div class="name">text.dark.muted</div><div class="val">#a1a1aa</div></div></div>
+  </div>
+  <h2>Typography Scale</h2>
+  <div class="row"><span class="name" style="width:90px">fontSize.xs</span><span style="font-size:12px">Drone Hub · Aerial Components (12px)</span></div><div class="row"><span class="name" style="width:90px">fontSize.sm</span><span style="font-size:14px">Drone Hub · Aerial Components (14px)</span></div><div class="row"><span class="name" style="width:90px">fontSize.base</span><span style="font-size:16px">Drone Hub · Aerial Components (16px)</span></div><div class="row"><span class="name" style="width:90px">fontSize.lg</span><span style="font-size:20px">Drone Hub · Aerial Components (20px)</span></div><div class="row"><span class="name" style="width:90px">fontSize.xl</span><span style="font-size:24px">Drone Hub · Aerial Components (24px)</span></div><div class="row"><span class="name" style="width:90px">fontSize.2xl</span><span style="font-size:32px">Drone Hub · Aerial Components (32px)</span></div><div class="row"><span class="name" style="width:90px">fontSize.3xl</span><span style="font-size:40px">Drone Hub · Aerial Components (40px)</span></div>
+  <h2>Spacing Scale</h2>
+  <div class="row"><span class="name" style="width:90px">spacing.1</span><div class="box" style="width:4px"></div><span class="val">4px</span></div><div class="row"><span class="name" style="width:90px">spacing.2</span><div class="box" style="width:8px"></div><span class="val">8px</span></div><div class="row"><span class="name" style="width:90px">spacing.3</span><div class="box" style="width:12px"></div><span class="val">12px</span></div><div class="row"><span class="name" style="width:90px">spacing.4</span><div class="box" style="width:16px"></div><span class="val">16px</span></div><div class="row"><span class="name" style="width:90px">spacing.6</span><div class="box" style="width:24px"></div><span class="val">24px</span></div><div class="row"><span class="name" style="width:90px">spacing.8</span><div class="box" style="width:32px"></div><span class="val">32px</span></div><div class="row"><span class="name" style="width:90px">spacing.12</span><div class="box" style="width:48px"></div><span class="val">48px</span></div><div class="row"><span class="name" style="width:90px">spacing.16</span><div class="box" style="width:64px"></div><span class="val">64px</span></div>
+  <h2>Border Radius</h2>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+    <div style="text-align:center"><div style="width:72px;height:56px;background:#1c1c21;border:2px solid #f97316;border-radius:6px"></div><div class="val" style="margin-top:6px">sm (6px)</div></div><div style="text-align:center"><div style="width:72px;height:56px;background:#1c1c21;border:2px solid #f97316;border-radius:10px"></div><div class="val" style="margin-top:6px">md (10px)</div></div><div style="text-align:center"><div style="width:72px;height:56px;background:#1c1c21;border:2px solid #f97316;border-radius:12px"></div><div class="val" style="margin-top:6px">lg (12px)</div></div><div style="text-align:center"><div style="width:72px;height:56px;background:#1c1c21;border:2px solid #f97316;border-radius:9999px"></div><div class="val" style="margin-top:6px">full (9999px)</div></div>
+  </div>
+  <details>
+    <summary>Raw W3C tokens.json</summary>
+    <pre>{
+  "$schema": "https://tr.designtokens.org/format/",
+  "color": {
+    "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": "#c2410c",
+        "$description": "Survey Ember \u2014 light-mode accent and solid CTA background (5.18:1 on white)"
+      },
+      "primaryDark": {
+        "$type": "color",
+        "$value": "#9a3412",
+        "$description": "Deep Survey Ember \u2014 hover and active state for primary buttons"
+      },
+      "primaryGlow": {
+        "$type": "color",
+        "$value": "#f97316",
+        "$description": "Signal Ember \u2014 dark-mode interactive accent text and icon highlight (6.5:1 on #131316)"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#0f766e",
+        "$description": "Telemetry Teal \u2014 light-mode secondary accent (5.4:1 on white)"
+      },
+      "secondaryGlow": {
+        "$type": "color",
+        "$value": "#2dd4bf",
+        "$description": "Telemetry Cyan \u2014 dark-mode secondary accent (10.6:1 on #131316)"
+      }
+    },
+    "surface": {
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#09090b"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#131316"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "#1c1c21"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#27272a"
+        },
+        "borderStrong": {
+          "$type": "color",
+          "$value": "#3f3f46"
+        }
+      },
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#f8f9fa"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "#f1f5f9"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#e2e8f0"
+        },
+        "borderStrong": {
+          "$type": "color",
+          "$value": "#cbd5e1"
+        }
+      }
+    },
+    "text": {
+      "dark": {
+        "primary": {
+          "$type": "color",
+          "$value": "#f4f4f5"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#a1a1aa"
+        }
+      },
+      "light": {
+        "primary": {
+          "$type": "color",
+          "$value": "#18181b"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#4b5563"
+        }
+      }
+    },
+    "status": {
+      "successDark": {
+        "$type": "color",
+        "$value": "#34d399"
+      },
+      "successLight": {
+        "$type": "color",
+        "$value": "#15803d"
+      },
+      "warningDark": {
+        "$type": "color",
+        "$value": "#fbbf24"
+      },
+      "warningLight": {
+        "$type": "color",
+        "$value": "#a16207"
+      },
+      "dangerDark": {
+        "$type": "color",
+        "$value": "#f87171"
+      },
+      "dangerLight": {
+        "$type": "color",
+        "$value": "#b91c1c"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Inter",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace"
+        ]
+      }
+    },
+    "fontSize": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "40px"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    }
+  },
+  "spacing": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "64px"
+    }
+  },
+  "borderRadius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px"
+    }
+  }
+}</pre>
+  </details>
+</main>
+</body>
+</html>

@@ -1,68 +1,101 @@
 @import "tailwindcss";
 
 @theme {
-  /* mdostal-family-adjacent design tokens. See
-     .pHive/epics/brand-theming-and-viewer-polish/docs/design-discussion.md
-     §3a for the full color-science rationale (grill-verified) — do not
-     substitute a "family orange" by hue alone if these values ever change;
-     match on saturation/lightness contrast instead.
+  /* Drone Hub Brand Design Tokens — wired directly from .pHive/brand/tokens.json.
+     Dark is the default canvas; light mode overrides apply via both
+     `@media (prefers-color-scheme: light)` and explicit `[data-theme="light"]`
+     from <ThemeToggle>. Every accent/surface pairing is verified >= 5.1:1 WCAG AA. */
 
-     Dark is the default (defined here); the light variant lives in the
-     `@media (prefers-color-scheme: light)` override below, mirroring
-     tools.mdostal.com's own mechanism exactly — no toggle, no client JS,
-     OS-driven only. */
+  /* Signal Ember (dark interactive text/links/badges: 8.6:1 on #131316, 7.1:1 on 15% tint) */
+  --color-accent: #fb923c;
+  /* Survey Ember Solid (buttons with white text in BOTH themes: >= 5.76:1) */
+  --color-accent-solid: #a63205;
+  /* Deep Ember Hover (solid button hover: >= 7.1:1 with white text) */
+  --color-accent-dark: #882604;
+  /* Telemetry Cyan (dark secondary technical accent: 10.6:1 on #131316) */
+  --color-secondary: #2dd4bf;
 
-  /* Accent — burnt orange, HSL(21deg 90% 48%). Distinct from sibling sites'
-     more saturated/lighter oranges (100% sat/50% light) via S/L, not hue:
-     stays in the same warm-orange band (reads as related) while being a
-     clearly darker, more muted shade (doesn't read as a copy). */
-  --color-accent: #e8590c;
-  /* ~10% darker for hover/active states. */
-  --color-accent-dark: #c94b09;
-
-  /* Dark (default) surface tokens. */
-  --color-background: #09090a;
+  /* Dark (default) surfaces & ink */
+  --color-background: #09090b;
   --color-surface: #131316;
+  --color-surface-raised: #1c1c21;
   --color-border: #27272a;
+  --color-border-strong: #3f3f46;
   --color-foreground: #f4f4f5;
-  --color-muted: #9ca3af;
+  --color-muted: #a1a1aa;
 
-  /* Font — Inter, wired from next/font/google in app/layout.tsx via the
-     --font-sans CSS variable it sets on <html>/<body>. */
+  /* Typography — wired from next/font/google in app/layout.tsx */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Radius — the one true cross-family constant (rounded-xl cards,
-     rounded-full pills/status dots). Tailwind v4 already ships a default
-     --radius-xl; this pins it explicitly to the family's 12px value so it
-     doesn't silently drift if the default ever changes upstream. */
+  /* Radius scale */
   --radius-xl: 0.75rem;
 }
 
-/* Light-mode override — matches tools.mdostal.com's exact mechanism
-   (prefers-color-scheme, no manual toggle). Accent is unchanged in both
-   modes.
-
-   `@theme` (above) both declares the tokens' existence (so `bg-background`
-   etc. utilities exist) AND emits their dark values as real CSS custom
-   properties on `:root`. Utilities compile to `var(--color-background)`
-   etc., so redefining those same custom properties on `:root` inside a
-   plain `@media` block (NOT a nested `@theme`, which is a build-time
-   token-registration directive, not a runtime-scoped one) is what actually
-   flips the rendered colors under the OS light scheme. */
+/* Light-mode tokens — active when OS prefers light (unless user chose dark)
+   or when user explicitly selects light via <ThemeToggle>. */
 @media (prefers-color-scheme: light) {
-  :root {
-    --color-background: #fafafa;
+  :root:not([data-theme="dark"]) {
+    --color-accent: #a63205;
+    --color-accent-solid: #a63205;
+    --color-accent-dark: #882604;
+    --color-secondary: #0f766e;
+    --color-background: #f8f9fa;
     --color-surface: #ffffff;
-    --color-border: #e4e4e7;
+    --color-surface-raised: #f1f5f9;
+    --color-border: #e2e8f0;
+    --color-border-strong: #cbd5e1;
     --color-foreground: #18181b;
-    --color-muted: #52525b;
+    --color-muted: #4b5563;
   }
 }
 
-/* <VideoTour> stage animations (components/VideoTour/TourStage.tsx).
-   Ported from the prototype's `.live` treatment — a slow Ken-Burns zoom/pan
-   on the room still, and a timed fade in/out for the "flying to X..." wipe
-   shown between rooms when an edge has no transition clip. */
+:root[data-theme="light"] {
+  --color-accent: #a63205;
+  --color-accent-solid: #a63205;
+  --color-accent-dark: #882604;
+  --color-secondary: #0f766e;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-foreground: #18181b;
+  --color-muted: #4b5563;
+}
+
+:root[data-theme="dark"] {
+  --color-accent: #fb923c;
+  --color-accent-solid: #a63205;
+  --color-accent-dark: #882604;
+  --color-secondary: #2dd4bf;
+  --color-background: #09090b;
+  --color-surface: #131316;
+  --color-surface-raised: #1c1c21;
+  --color-border: #27272a;
+  --color-border-strong: #3f3f46;
+  --color-foreground: #f4f4f5;
+  --color-muted: #a1a1aa;
+}
+
+/* Prevent accidental horizontal overflow from WebGL canvases or wide code blocks */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Crisp keyboard focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Keep WebGL / MapLibre canvases bounded inside their frame on mobile */
+canvas {
+  max-width: 100%;
+}
+
+/* <VideoTour> stage animations */
 @keyframes tour-kenburns {
   from {
     transform: scale(1.02) translate(0, 0);
@@ -95,9 +128,68 @@
   animation: tour-wipe 900ms ease-in-out forwards;
 }
 
+/* Checkmark draw animation for <CopyButton> success feedback (motion-kit pattern) */
+@keyframes dh-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dh-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: dh-check-draw 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* View-transition dark-mode wipe (motion-kit dark-mode wipe, reduced-motion safe) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes dh-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dh-card-reveal {
+  animation: dh-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .videotour-kenburns,
-  .videotour-wipe {
-    animation: none;
+  .videotour-wipe,
+  .dh-check-path,
+  .dh-card-reveal {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dh-card-hover {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, box-shadow 180ms ease;
+  }
+  .dh-card-hover:hover {
+    transform: translateY(-2px);
   }
 }

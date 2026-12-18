@@ -19,6 +19,7 @@
 // feature it" precedent as <Model3D>'s duck/prado swap.
 import dynamic from "next/dynamic";
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { withBasePath } from "@/lib/base-path";
 
 // <VideoTour> is the heavy client-side viewer (video playback + room-graph
@@ -35,12 +36,18 @@ const USAGE_CODE = `import { VideoTour } from "@/components/VideoTour";
 
 export default function VideoTourShowcasePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["video-tour"].category}
+        dataBadge={CATALOG_BY_SLUG["video-tour"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["video-tour"].controlsHint}
+        install={CATALOG_BY_SLUG["video-tour"].installCmd}
+        componentPath={CATALOG_BY_SLUG["video-tour"].componentPath}
+        docHref={CATALOG_BY_SLUG["video-tour"].docHref}
         title="VideoTour"
         description="Scrollytelling walkthrough that steps a floor plan through doorway-linked video clips — demoed against a real property's own interior walkthrough."
         demo={
-          <div className="h-[480px] w-full overflow-hidden rounded-xl bg-background">
+          <div className="h-[480px] w-full max-w-full overflow-hidden rounded-xl border border-border bg-background sm:h-[480px]">
             <VideoTour manifest={withBasePath("/showcase-samples/2806-prado-tour/tour.json")} />
           </div>
         }

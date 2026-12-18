@@ -23,29 +23,33 @@ export interface FlightCoverageAnalyzerProps {
   className?: string;
 }
 
-const VERDICT_META: Record<PassVerdict, { text: string; dotClassName: string; textClassName: string }> = {
-  "grid-ok": { text: "Grid OK", dotClassName: "bg-green-500", textClassName: "text-green-600 dark:text-green-400" },
+const VERDICT_META: Record<PassVerdict, { text: string; symbol: string; dotClassName: string; textClassName: string }> = {
+  "grid-ok": { text: "Grid OK", symbol: "✓", dotClassName: "bg-green-700 dark:bg-green-400", textClassName: "text-green-700 dark:text-green-400" },
   "single-pass-covers-target": {
     text: "Covers target",
-    dotClassName: "bg-green-500",
-    textClassName: "text-green-600 dark:text-green-400",
+    symbol: "✓",
+    dotClassName: "bg-green-700 dark:bg-green-400",
+    textClassName: "text-green-700 dark:text-green-400",
   },
   "grid-insufficient-overlap": {
     text: "Insufficient overlap",
-    dotClassName: "bg-red-500",
-    textClassName: "text-red-600 dark:text-red-400",
+    symbol: "✕",
+    dotClassName: "bg-red-700 dark:bg-red-400",
+    textClassName: "text-red-700 dark:text-red-400",
   },
   "single-pass-insufficient-target": {
     text: "Does not cover target",
-    dotClassName: "bg-red-500",
-    textClassName: "text-red-600 dark:text-red-400",
+    symbol: "✕",
+    dotClassName: "bg-red-700 dark:bg-red-400",
+    textClassName: "text-red-700 dark:text-red-400",
   },
   "single-pass-inconclusive": {
     text: "Inconclusive",
-    dotClassName: "bg-amber-500",
-    textClassName: "text-amber-600 dark:text-amber-400",
+    symbol: "⚠",
+    dotClassName: "bg-amber-700 dark:bg-amber-400",
+    textClassName: "text-amber-700 dark:text-amber-400",
   },
-  "no-data": { text: "No data", dotClassName: "bg-muted", textClassName: "text-muted" },
+  "no-data": { text: "No data", symbol: "—", dotClassName: "bg-muted", textClassName: "text-muted" },
 };
 
 function LegsPlot({ legs }: { legs: EnuPoint[][] }) {

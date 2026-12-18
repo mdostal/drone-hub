@@ -196,23 +196,23 @@ export function VideoTour({
   }
 
   return (
-    <div className={cx("relative h-full w-full", className)}>
-      <TourStage
-        room={room}
-        poster={poster}
-        transition={transition}
-        onTransitionClipEnded={transition?.onArrive}
-      />
-      <DoorwayControls edges={room.neighbors} rooms={tour.rooms} onNavigate={go} disabled={busy} />
-      {/* Wrapper positions the minimap in the stage's top-right corner.
-          FloorPlanMap's own root stays `relative` (its default, needed so
-          its absolutely-positioned nodes/lines have a positioning context)
-          — overriding that with an `absolute` className here instead of on
-          FloorPlanMap itself avoids two conflicting position utilities
-          landing on the same element (an earlier version of this hit that
-          bug: `relative` won the cascade over `absolute`, and the leftover
-          top/right offsets then pushed the whole minimap off-screen). */}
-      <div className="absolute right-3 top-3">
+    <div className={cx("relative flex h-full w-full flex-col sm:block", className)}>
+      <div className="relative min-h-0 flex-1 sm:h-full sm:w-full">
+        <TourStage
+          room={room}
+          poster={poster}
+          transition={transition}
+          onTransitionClipEnded={transition?.onArrive}
+        />
+        <DoorwayControls edges={room.neighbors} rooms={tour.rooms} onNavigate={go} disabled={busy} />
+      </div>
+      {/* On desktop (sm+), float the minimap in the stage's top-right corner.
+          On mobile (<sm), dock it cleanly below the stage so it never overlaps
+          the SpinVideo playback controls or speed chips on 390px viewports. */}
+      <div className="relative z-10 flex shrink-0 items-center justify-between gap-2 border-t border-border bg-surface/95 px-3 py-2 sm:absolute sm:right-3 sm:top-3 sm:block sm:border-0 sm:bg-transparent sm:p-0">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted sm:hidden">
+          Floor plan
+        </span>
         <FloorPlanMap
           rooms={tour.rooms}
           currentRoomId={room.id}

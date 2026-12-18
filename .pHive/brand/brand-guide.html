@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Drone Hub — Brand Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:#09090b; --surface:#131316; --raised:#1c1c21; --border:#27272a;
+    --fg:#f4f4f5; --muted:#a1a1aa; --primary:#c2410c; --primary-glow:#f97316;
+    --secondary:#0f766e; --secondary-glow:#2dd4bf;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 'Inter',system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:1040px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:40px; letter-spacing:-0.03em; margin:0 0 8px; }
+  h2 { font-size:24px; letter-spacing:-0.02em; margin:48px 0 16px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+  h3 { font-size:16px; margin:0 0 6px; }
+  p.lead { color:var(--muted); font-size:18px; max-width:720px; margin:0 0 16px; }
+  .pill { display:inline-block; font:500 12px/1 'JetBrains Mono',monospace; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--primary-glow); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .swatch { height:128px; display:flex; align-items:flex-end; justify-content:space-between; padding:12px; font:600 12px/1 'JetBrains Mono',monospace; }
+  .meta { padding:14px; font-size:13px; color:var(--muted); }
+  .meta code { font-family:'JetBrains Mono',monospace; color:var(--fg); font-size:12px; }
+  .wcag { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .badge { font:600 11px/1 'JetBrains Mono',monospace; padding:4px 7px; border-radius:6px; background:var(--raised); border:1px solid var(--border); color:var(--fg); }
+  .cols2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  .type-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .aa { font-size:48px; font-weight:700; line-height:1.1; margin-bottom:12px; }
+  .mono { font-family:'JetBrains Mono',monospace; }
+  .scale-row { display:flex; align-items:baseline; gap:16px; padding:8px 0; border-bottom:1px solid var(--border); }
+  .scale-row:last-child { border-bottom:none; }
+  .scale-label { width:72px; font:500 12px/1 'JetBrains Mono',monospace; color:var(--muted); flex-shrink:0; }
+  .space-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px; }
+  .space-item { text-align:center; font:500 12px/1.4 'JetBrains Mono',monospace; color:var(--muted); }
+  .space-bar { background:var(--primary); border-radius:4px; margin:0 auto 6px; }
+  .rad-box { width:84px; height:64px; background:var(--raised); border:2px solid var(--primary-glow); margin:0 auto 6px; }
+  .mockup { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; background:var(--primary); color:#fff; font-weight:600; font-size:14px; border:none; }
+  .btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; background:var(--raised); color:var(--fg); font-weight:500; font-size:14px; border:1px solid var(--border); }
+  a { color:var(--primary-glow); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="pill">@dostal/framework · Brand System</span>
+    <h1>Drone Hub</h1>
+    <p class="lead">Precision aerial cartography meets copy-paste developer ergonomics — grounded, transparent, and built for real drone data.</p>
+    <p style="color:var(--muted);font-size:14px;"><strong>Tone:</strong> Precise · Technical · Open-source · Grounded · Pragmatic</p>
+  </header>
+
+  <section>
+    <h2>1. Color Palette</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="swatch" style="background:#c2410c;color:#fff;"><span>Survey Ember</span><span>#C2410C</span></div>
+        <div class="meta">
+          <h3>Primary (Light Accent &amp; Solid CTA)</h3>
+          <div><code>rgb(194, 65, 12)</code> · <code>PMS 1675 C</code></div>
+          <p>Solid primary CTA buttons (white text) and light-mode interactive links. Dark mode pairs with Signal Ember <code>#F97316</code>.</p>
+          <div class="wcag"><span class="badge">vs #FFF: 5.18:1 AA</span><span class="badge">Dark #F97316 vs #131316: 6.5:1</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="swatch" style="background:#0f766e;color:#fff;"><span>Telemetry Teal</span><span>#0F766E</span></div>
+        <div class="meta">
+          <h3>Secondary (Geospatial &amp; LiDAR)</h3>
+          <div><code>rgb(15, 118, 110)</code> · <code>PMS 7474 C</code></div>
+          <p>Category tags, elevation telemetry badges, and secondary geospatial accents. Dark mode pairs with <code>#2DD4BF</code>.</p>
+          <div class="wcag"><span class="badge">vs #FFF: 5.4:1 AA</span><span class="badge">Dark #2DD4BF vs #131316: 10.6:1</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="swatch" style="background:#18181b;color:#f4f4f5;"><span>Obsidian Slate</span><span>#18181B</span></div>
+        <div class="meta">
+          <h3>Neutral Ink &amp; Dark Canvas</h3>
+          <div><code>rgb(24, 24, 27)</code> · Dark bg <code>#09090B</code></div>
+          <p>Primary text on light surfaces and deep spatial darkroom canvas for WebGL/map viewers.</p>
+          <div class="wcag"><span class="badge">#18181B vs #FFF: 17.8:1 AAA</span><span class="badge">#F4F4F5 vs #09090B: 18.1:1 AAA</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="swatch" style="background:#f8f9fa;color:#18181b;border-bottom:1px solid #e2e8f0;"><span>Survey Paper</span><span>#F8F9FA</span></div>
+        <div class="meta">
+          <h3>Light Surface &amp; Drafting Sheet</h3>
+          <div><code>rgb(248, 249, 250)</code> · Card <code>#FFFFFF</code></div>
+          <p>Clean high-contrast light surface for documentation and daytime field inspection.</p>
+          <div class="wcag"><span class="badge">Muted #4B5563 vs #FFF: 7.5:1 AAA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Typography</h2>
+    <div class="cols2">
+      <div class="type-box">
+        <div class="aa">Aa Bb</div>
+        <h3>Inter — Heading &amp; Body</h3>
+        <p style="color:var(--muted);">Geometric clarity for dense component cards, map layer toggles, and long-form documentation.</p>
+        <p style="font-weight:400;">400 Regular — Plug-and-play React components for drone property intelligence.</p>
+        <p style="font-weight:500;">500 Medium — LayerViewer · Model3D · VoxelTerrain · LandOverlay</p>
+        <p style="font-weight:600;">600 SemiBold — Own the viewer. Buy only compute.</p>
+        <p style="font-weight:700;">700 Bold — Drone Hub Component Framework</p>
+      </div>
+      <div class="type-box">
+        <div class="aa mono">01 97°W</div>
+        <h3>JetBrains Mono — Technical &amp; Code</h3>
+        <p style="color:var(--muted);">Tabular numerals and crisp glyphs for GPS coordinates, install commands, and JSX snippets.</p>
+        <p class="mono" style="font-size:13px;background:var(--raised);padding:12px;border-radius:8px;border:1px solid var(--border);">npm install three @react-three/fiber maplibre-gl<br/>30.2619° N, 97.7082° W · GSD 1.8 cm/px</p>
+      </div>
+    </div>
+    <div class="type-box" style="margin-top:16px;">
+      <div class="scale-row"><span class="scale-label">40px</span><span style="font-size:40px;font-weight:700;letter-spacing:-0.03em;">Drone Hub</span></div>
+      <div class="scale-row"><span class="scale-label">32px</span><span style="font-size:32px;font-weight:700;letter-spacing:-0.02em;">Component Gallery</span></div>
+      <div class="scale-row"><span class="scale-label">24px</span><span style="font-size:24px;font-weight:600;">Interactive 3D Mesh Viewer</span></div>
+      <div class="scale-row"><span class="scale-label">20px</span><span style="font-size:20px;font-weight:600;">Georeferenced Map Layers</span></div>
+      <div class="scale-row"><span class="scale-label">16px</span><span style="font-size:16px;">Every component ships with a live demo, install command, and copy-paste usage snippet.</span></div>
+      <div class="scale-row"><span class="scale-label">14px</span><span style="font-size:14px;color:var(--muted);">Secondary metadata, layer controls, and keyboard shortcut hints.</span></div>
+      <div class="scale-row"><span class="scale-label">12px</span><span style="font-size:12px;color:var(--muted);" class="mono">EPSG:3857 · COG / PMTiles · MIT License</span></div>
+    </div>
+  </section>
+
+  <section class="logos">
+    <h2>3. Logo Concepts</h2>
+    <p style="color:var(--muted);">Image-backed candidates generated via <code>logo-gen.mjs</code> (Gemini Nano Banana 3 &amp; xAI Grok Imagine), followed by a clean hand-authored SVG vector mark.</p>
+    <p>Image-backed candidates were generated by <code>logo-gen.mjs</code> (Gemini Nano Banana 3 &amp; xAI Grok Imagine).</p>
+    <p><a href="logo-explorations/20261218T033421Z/contact-sheet.html">Open the 12-candidate contact sheet &rarr;</a></p>
+    <p style="color:var(--muted);font-size:14px;"><strong>Selected mark:</strong> Direction 2, Candidate 2 — hand-redrawn as a clean geometric SVG (<code>.pHive/brand/logo.svg</code> and <code>favicon.svg</code>).</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;">
+      <div style="background:#09090b;border:1px solid #27272a;border-radius:12px;padding:24px;display:flex;align-items:center;gap:14px;">
+        <img src="logo.svg" alt="Drone Hub mark on dark" width="48" height="48" />
+        <span style="font-weight:700;font-size:20px;color:#f4f4f5;letter-spacing:-0.02em;">Drone Hub</span>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;align-items:center;gap:14px;">
+        <img src="logo.svg" alt="Drone Hub mark on light" width="48" height="48" />
+        <span style="font-weight:700;font-size:20px;color:#18181b;letter-spacing:-0.02em;">Drone Hub</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Spacing &amp; Radius Scales</h2>
+    <div class="cols2">
+      <div class="type-box">
+        <h3>4px Spacing Scale</h3>
+        <div class="space-row" style="margin-top:16px;">
+          <div class="space-item"><div class="space-bar" style="width:20px;height:4px;"></div>4</div>
+          <div class="space-item"><div class="space-bar" style="width:20px;height:8px;"></div>8</div>
+          <div class="space-item"><div class="space-bar" style="width:20px;height:12px;"></div>12</div>
+          <div class="space-item"><div class="space-bar" style="width:20px;height:16px;"></div>16</div>
+          <div class="space-item"><div class="space-bar" style="width:20px;height:24px;"></div>24</div>
+          <div class="space-item"><div class="space-bar" style="width:20px;height:32px;"></div>32</div>
+          <div class="space-item"><div class="space-bar" style="width:20px;height:48px;"></div>48</div>
+          <div class="space-item"><div class="space-bar" style="width:20px;height:64px;"></div>64</div>
+        </div>
+      </div>
+      <div class="type-box">
+        <h3>Border Radius</h3>
+        <div class="space-row" style="margin-top:16px;">
+          <div class="space-item"><div class="rad-box" style="border-radius:6px;"></div>6px sm</div>
+          <div class="space-item"><div class="rad-box" style="border-radius:10px;"></div>10px md</div>
+          <div class="space-item"><div class="rad-box" style="border-radius:12px;"></div>12px lg</div>
+          <div class="space-item"><div class="rad-box" style="border-radius:9999px;"></div>full</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Brand in Context</h2>
+    <div class="cols2">
+      <div class="mockup">
+        <span class="pill" style="color:var(--secondary-glow);">3D &amp; Spatial</span>
+        <h3 style="font-size:20px;margin-top:12px;">Model3D Viewer</h3>
+        <p style="color:var(--muted);font-size:14px;">Orbit-and-measure photogrammetry mesh viewer with lazy WebGL mount and DSM terrain floor.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <button class="btn-primary">Launch 3D Demo</button>
+          <button class="btn-secondary">Read Docs</button>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:8px;">INSTALL &amp; USAGE</div>
+        <pre class="mono" style="margin:0;font-size:12px;background:var(--raised);padding:12px;border-radius:8px;border:1px solid var(--border);overflow-x:auto;">npm install three @react-three/fiber @react-three/drei
+&lt;Model3D model={{ id: "prado", url: "/model.glb" }} /&gt;</pre>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

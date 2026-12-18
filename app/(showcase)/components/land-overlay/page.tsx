@@ -23,6 +23,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { LayerControl } from "@/components/LayerViewer";
 import type { LayerDef, LayerViewerHandle } from "@/components/LayerViewer";
 import type { GeoAnchoredModel } from "@/lib/geo-model-types";
@@ -121,6 +122,7 @@ import type { GeoAnchoredModel } from "@/lib/geo-model-types";
 
 const viewerRef = useRef<LayerViewerHandle>(null);
 const [layers, setLayers] = useState<LayerDef[]>([]);
+  const [layersOpen, setLayersOpen] = useState(false);
 
 const models: GeoAnchoredModel[] = [
   {
@@ -152,6 +154,7 @@ const models: GeoAnchoredModel[] = [
 export default function LandOverlayShowcasePage() {
   const viewerRef = useRef<LayerViewerHandle>(null);
   const [layers, setLayers] = useState<LayerDef[]>([]);
+  const [layersOpen, setLayersOpen] = useState(false);
 
   // Dev-only test hook: land-overlay-test-suite's numeric placement checks
   // (lib/maplibre-model-layer.placement.test.ts) need Playwright's
@@ -172,24 +175,40 @@ export default function LandOverlayShowcasePage() {
   });
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["land-overlay"].category}
+        dataBadge={CATALOG_BY_SLUG["land-overlay"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["land-overlay"].controlsHint}
+        install={CATALOG_BY_SLUG["land-overlay"].installCmd}
+        componentPath={CATALOG_BY_SLUG["land-overlay"].componentPath}
+        docHref={CATALOG_BY_SLUG["land-overlay"].docHref}
         title="LandOverlay"
         description="A geo-anchored 3D model draped onto <LayerViewer>'s map, positioned by real lat/lon alongside the ortho/hillshade/boundary layers."
         demo={
-          <div className="relative h-[480px] w-full overflow-hidden rounded-xl bg-background">
+          <div className="relative h-[380px] w-full max-w-full overflow-hidden rounded-xl border border-border bg-background sm:h-[480px]">
             <LayerViewer
               ref={viewerRef}
               manifest={withBasePath("/layer-viewer-samples/2806-prado/layers.json")}
               models={SAMPLE_MODELS}
               onLayersChange={setLayers}
             />
-            <div className="pointer-events-auto absolute right-3 top-3">
-              <LayerControl
-                layers={layers}
-                onToggle={(id, toggle) => viewerRef.current?.toggleLayer(id, toggle)}
-                onOpacityChange={(id, opacity) => viewerRef.current?.setOpacity(id, opacity)}
-              />
+            <div className="pointer-events-auto absolute right-3 top-3 flex flex-col items-end gap-2">
+              <button
+                type="button"
+                onClick={() => setLayersOpen((open) => !open)}
+                aria-expanded={layersOpen}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border bg-surface/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-md backdrop-blur transition-colors hover:border-accent hover:text-accent"
+              >
+                Layers{layers.length > 0 ? ` (${layers.length})` : ""} · {layersOpen ? "Hide" : "Show"}
+              </button>
+              {layersOpen && (
+                <LayerControl
+                  layers={layers}
+                  onToggle={(id, toggle) => viewerRef.current?.toggleLayer(id, toggle)}
+                  onOpacityChange={(id, opacity) => viewerRef.current?.setOpacity(id, opacity)}
+                />
+              )}
             </div>
           </div>
         }

@@ -6,6 +6,7 @@
 // place rooms, wire up doorways, export). Unlike every other showcase page,
 // there's nothing for this page to pre-load.
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { TourBuilder } from "@/components/TourBuilder";
 
 const USAGE_CODE = `import { TourBuilder } from "@/components/TourBuilder";
@@ -19,8 +20,14 @@ const USAGE_CODE = `import { TourBuilder } from "@/components/TourBuilder";
 
 export default function TourBuilderShowcasePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["tour-builder"].category}
+        dataBadge={CATALOG_BY_SLUG["tour-builder"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["tour-builder"].controlsHint}
+        install={CATALOG_BY_SLUG["tour-builder"].installCmd}
+        componentPath={CATALOG_BY_SLUG["tour-builder"].componentPath}
+        docHref={CATALOG_BY_SLUG["tour-builder"].docHref}
         title="TourBuilder"
         description="A visual authoring tool for <VideoTour> manifests — upload a floorplan, click to place rooms, wire up doorways, and export a real, validated tour.json instead of hand-writing one."
         demo={<TourBuilder />}

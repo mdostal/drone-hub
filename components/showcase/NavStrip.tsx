@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cx } from "./cx";
@@ -13,46 +14,67 @@ export interface NavStripProps {
   items: readonly NavStripItem[];
 }
 
-/**
- * <NavStrip> — the persistent wayfinding strip app/(showcase)/layout.tsx
- * renders on every /components/* and /docs/components/* page (CLAUDE.md's
- * "shadcn-style component framework" vision: a visitor jumping between
- * components shouldn't have to backtrack to the root ToC each time). See
- * .pHive/epics/nav-video-pipeline-files/docs/design-discussion.md §3a.
- *
- * This is its own client component ONLY because active-route highlighting
- * needs `usePathname()`, which needs a client boundary. The shared
- * app/(showcase)/layout.tsx that renders it stays a plain Server Component
- * — see design-discussion.md §3a grill finding #5: making the whole shared
- * layout "use client" would needlessly widen the client boundary for the
- * entire showcase+docs subtree, including
- * app/(showcase)/docs/components/[slug]/page.tsx, which is fully static
- * today and must stay that way (this story's named acceptance criterion).
- */
 export function NavStrip({ items }: NavStripProps) {
   const pathname = usePathname();
+  const listRef = useRef<HTMLUListElement>(null);
+  const activeIndex = items.findIndex((item) => pathname === item.href);
+
+  function scrollRail(dir: -1 | 1) {
+    listRef.current?.scrollBy({ left: dir * 240, behavior: "smooth" });
+  }
 
   return (
-    <nav aria-label="Components" className="border-b border-border bg-background">
-      <ul className="mx-auto flex max-w-3xl list-none gap-1 overflow-x-auto px-8 py-2">
-        {items.map((item) => {
-          const active = pathname === item.href;
-          return (
-            <li key={item.name} className="shrink-0">
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cx(
-                  "block whitespace-nowrap rounded-full px-3 py-1 text-sm font-medium transition-colors",
-                  active ? "bg-accent/15 text-accent" : "text-muted hover:bg-surface hover:text-foreground",
-                )}
-              >
-                {item.name}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+    <nav aria-label="Components" className="relative border-b border-border bg-surface/70">
+      <div className="relative mx-auto flex max-w-5xl items-center px-2 sm:px-6">
+        <button
+          type="button"
+          onClick={() => scrollRail(-1)}
+          aria-label="Scroll component bar left"
+          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-xs text-muted transition-colors hover:border-accent hover:text-foreground sm:inline-flex"
+        >
+          ‹
+        </button>
+
+        <div className="relative min-w-0 flex-1 overflow-hidden">
+          <ul
+            ref={listRef}
+            className="flex snap-x snap-mandatory list-none gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {items.map((item, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <li key={item.name} className="shrink-0 snap-start">
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cx(
+                      "inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition-colors sm:text-sm",
+                      active
+                        ? "bg-accent/15 font-semibold text-accent ring-1 ring-inset ring-accent/40"
+                        : "text-muted hover:bg-surface hover:text-foreground",
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface to-transparent"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollRail(1)}
+          aria-label="Scroll component bar right"
+          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-xs text-muted transition-colors hover:border-accent hover:text-foreground sm:inline-flex"
+        >
+          ›
+        </button>
+      </div>
     </nav>
   );
 }

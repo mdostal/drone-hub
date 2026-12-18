@@ -43,7 +43,7 @@ export function LayerControl({ layers, onToggle, onOpacityChange, className }: L
         // self-contained, works-anywhere default so this degrades
         // gracefully in any consumer's layout, not just this repo's own
         // showcase page.
-        "flex w-72 max-h-[70vh] min-h-0 flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface/90 p-3 text-sm text-foreground backdrop-blur",
+        "flex w-64 max-w-[calc(100vw-4rem)] sm:w-72 max-h-[65vh] min-h-0 flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface/90 p-3 text-sm text-foreground backdrop-blur",
         className,
       )}
     >

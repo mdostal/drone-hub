@@ -1,27 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CopyButton } from "@/components/CopyButton";
 import { Markdown } from "@/components/Markdown";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 
-// Renders the repo's existing docs/components/*.md files as real pages, so
-// the landing page's (framework-docs-site-landing-page, a sibling story)
-// "doc writeup" links resolve to actual content instead of a 404. See
-// .pHive/epics/framework-docs-site/docs/design-discussion.md §2 ("Doc
-// rendering") and this story's yaml for the full rationale.
-//
-// Public, ungated — this whole repo carries no gating of any kind (see
-// CLAUDE.md's "Scope boundary" section); these are framework docs.
-
-// Hardcoded literal array — NOT a fs.readdirSync scan of docs/components/.
-// That directory used to also contain a reference/ subdirectory
-// (docs/components/reference/prado-tour.prototype.html — removed 2026-08-08,
-// it embedded real property photos as base64 image data) that wasn't a
-// slug; an unfiltered readdirSync-based enumeration would have picked it up
-// as an entry, and a subsequent readFileSync on it throws EISDIR at build
-// time, breaking `next build` (grill finding — see design-discussion.md §2
-// and this story's risks block). The hardcoded array sidesteps any such
-// non-.md entry entirely, present or not: every slug here has a matching
-// docs/components/<slug>.md file on disk.
 const KNOWN_SLUGS = [
   "video-tour",
   "video-annotator",
@@ -45,45 +29,112 @@ function isKnownSlug(slug: string): slug is KnownSlug {
   return (KNOWN_SLUGS as readonly string[]).includes(slug);
 }
 
-// All seven docs are static prose content known at build time — prerender
-// them fully to static HTML (○) rather than leaving the route dynamic (ƒ).
-// This isn't just a performance nicety: it sidesteps a real production
-// risk. fs.readFileSync against docs/ at *request* time could 404 on
-// Vercel's serverless runtime if the build tracer doesn't include docs/**
-// in the function's file trace. A page that fully prerenders at build time
-// never touches fs after the build completes, so that risk doesn't apply
-// here. Verify via `next build`'s route table showing ○ (Static) for all
-// seven /docs/components/<slug> routes.
 export function generateStaticParams() {
   return KNOWN_SLUGS.map((slug) => ({ slug }));
 }
 
-// The themed per-element renderers (headings/lists/code/tables/etc, and the
-// `node`-prop-destructuring discipline react-markdown custom renderers
-// require — see that file's header comment for the full explanation) now
-// live in the shared components/Markdown.tsx, so both this route and
-// app/properties/[slug]/engine/EnginePageClient.tsx render markdown through
-// the same styled pattern instead of duplicating it.
 export default async function DocPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  // Guard against an arbitrary path segment reaching readFileSync — for
-  // any slug not in the hardcoded KNOWN_SLUGS array, call notFound()
-  // rather than attempting a read.
   if (!isKnownSlug(slug)) {
     notFound();
   }
 
   const filePath = path.join(process.cwd(), "docs", "components", `${slug}.md`);
   const markdown = fs.readFileSync(filePath, "utf-8");
+  const meta = CATALOG_BY_SLUG[slug];
+  const wordCount = markdown.trim().split(/\s+/).length;
 
-  // No outer max-width/padding/back-link here — app/(showcase)/docs/layout.tsx
-  // (the sidebar layout) now owns that; the sidebar itself is the
-  // "how do I get elsewhere" affordance, replacing the old standalone
-  // "← Components" link.
   return (
-    <article>
-      <Markdown>{markdown}</Markdown>
+    <article className="min-w-0">
+      {meta && (
+        <section
+          aria-label="Component reference summary"
+          className="mb-8 flex flex-col gap-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-border bg-surface-raised px-2.5 py-0.5 font-mono text-xs font-medium text-secondary">
+                  {meta.category}
+                </span>
+                <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-xs text-muted">
+                  {meta.dataBadge}
+                </span>
+                <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-xs text-muted">
+                  MIT · Client-side
+                </span>
+              </div>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{meta.name}</h1>
+            </div>
+
+            {meta.demoHref && (
+              <Link
+                href={meta.demoHref}
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-accent-solid bg-accent-solid px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-accent-dark hover:bg-accent-dark"
+              >
+                Open Live Demo →
+              </Link>
+            )}
+          </div>
+
+          <p className="text-base leading-relaxed text-muted">{meta.description}</p>
+
+          <div className="flex flex-col gap-1.5">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
+              Install Peer Dependencies
+            </span>
+            <div className="flex min-w-0 max-w-full items-center justify-between gap-2 overflow-hidden rounded-xl border border-border bg-background px-3.5 py-2.5">
+              <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-foreground">
+                {meta.installCmd}
+              </code>
+              <CopyButton text={meta.installCmd} className="shrink-0" />
+            </div>
+          </div>
+
+          <dl className="grid gap-3 border-t border-border pt-4 text-xs sm:grid-cols-2">
+            <div className="flex flex-col gap-1">
+              <dt className="font-mono font-semibold uppercase tracking-wider text-muted">Source Location</dt>
+              <dd className="font-mono text-foreground">{meta.componentPath}</dd>
+            </div>
+            <div className="flex flex-col gap-1">
+              <dt className="font-mono font-semibold uppercase tracking-wider text-muted">Interactive Controls</dt>
+              <dd className="text-foreground">{meta.controlsHint}</dd>
+            </div>
+            <div className="flex flex-col gap-1">
+              <dt className="font-mono font-semibold uppercase tracking-wider text-muted">Runtime Boundary</dt>
+              <dd className="text-foreground">100% browser-rendered React 19 component — zero server lock-in</dd>
+            </div>
+            <div className="flex flex-col gap-1">
+              <dt className="font-mono font-semibold uppercase tracking-wider text-muted">Sample Data &amp; Privacy</dt>
+              <dd className="text-foreground">Public, ungated sample assets only — bring your own CDN or storage</dd>
+            </div>
+          </dl>
+        </section>
+      )}
+
+      <details className="rounded-2xl border border-border bg-surface/70 p-4 sm:p-5">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground transition-colors hover:text-accent">
+          <span>Full Technical Specification, Architecture &amp; Design Notes</span>
+          <span className="shrink-0 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs font-normal text-muted">
+            ~{wordCount.toLocaleString()} words · Expand
+          </span>
+        </summary>
+        <div className="mt-5 border-t border-border pt-5">
+          <Markdown>{markdown}</Markdown>
+        </div>
+      </details>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-sm">
+        <Link href="/" className="inline-flex min-h-[44px] items-center font-medium text-accent hover:underline">
+          ← Back to all components
+        </Link>
+        {meta?.demoHref && (
+          <Link href={meta.demoHref} className="inline-flex min-h-[44px] items-center font-medium text-accent hover:underline">
+            Try {meta.name} live demo →
+          </Link>
+        )}
+      </div>
     </article>
   );
 }
