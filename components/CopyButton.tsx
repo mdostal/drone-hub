@@ -1,64 +1,81 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { cx } from "./showcase/cx";
 
-type CopyState = "idle" | "copied" | "error";
+type CopyStatus = "idle" | "copied" | "error";
 
 export interface CopyButtonProps {
-  /** The exact text copied to the clipboard on click. */
   text: string;
   className?: string;
 }
 
-/**
- * <CopyButton> — shared copy-to-clipboard control for this repo's two
- * code-block renderers: components/showcase/ComponentShowcase.tsx's usage
- * snippet and components/Markdown.tsx's `pre` renderer (doc pages + the
- * ContentEngine page). See
- * .pHive/epics/nav-video-pipeline-files/docs/design-discussion.md §3a.
- *
- * Deliberately NOT feature-detection-gated on `"clipboard" in navigator`.
- * This app is always HTTPS on Vercel, and localhost is a secure context in
- * every major browser — `navigator.clipboard` existing is not actually in
- * question in either of this app's real contexts, so a feature-detection
- * guard would be defending against a non-problem (grill finding #6, see
- * design-discussion.md §3a). The real defensive need is different:
- * `writeText()` returns a Promise that can still reject in a secure context
- * (e.g. a `NotAllowedError` from document-focus loss). The `.catch()` below
- * is what stops a normal click from producing an unhandled promise
- * rejection — that's the actual failure mode this component guards against.
- */
+const LABELS: Record<CopyStatus, string> = {
+  idle: "Copy",
+  copied: "Copied",
+  error: "Couldn't copy",
+};
+
 export function CopyButton({ text, className }: CopyButtonProps) {
-  const [state, setState] = useState<CopyState>("idle");
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [status, setStatus] = useState<CopyStatus>("idle");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  function handleClick() {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => setState("copied"))
-      .catch(() => setState("error"))
-      .finally(() => {
-        if (resetTimer.current) clearTimeout(resetTimer.current);
-        resetTimer.current = setTimeout(() => setState("idle"), 2000);
-      });
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function handleCopy() {
+    if (timerRef.current !== null) clearTimeout(timerRef.current);
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(text);
+      setStatus("copied");
+    } catch {
+      setStatus("error");
+    }
+    timerRef.current = setTimeout(() => {
+      setStatus("idle");
+      timerRef.current = null;
+    }, 1800);
   }
-
-  const label = state === "copied" ? "Copied" : state === "error" ? "Couldn't copy" : "Copy";
 
   return (
     <button
       type="button"
-      onClick={handleClick}
-      className={[
-        "shrink-0 rounded-full border border-border bg-surface px-2 py-0.5 text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-foreground",
-        state === "copied" && "border-accent/50 text-accent",
-        state === "error" && "border-red-500/50 text-red-500",
+      onClick={handleCopy}
+      aria-live="polite"
+      className={cx(
+        "inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors active:scale-[0.98]",
+        status === "copied"
+          ? "border-secondary/60 bg-secondary/15 text-secondary"
+          : status === "error"
+            ? "border-accent/60 bg-accent/15 text-accent"
+            : "border-border bg-surface text-foreground hover:border-accent hover:text-accent",
         className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      )}
     >
-      {label}
+      {status === "copied" ? (
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+          <path
+            d="M3 8.5 L6.5 12 L13 4.5"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="dh-check-path"
+          />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+          <rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2H3.5A1.5 1.5 0 0 0 2 3.5V9.5A1.5 1.5 0 0 0 3.5 11H5" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      )}
+      <span>{LABELS[status]}</span>
     </button>
   );
 }

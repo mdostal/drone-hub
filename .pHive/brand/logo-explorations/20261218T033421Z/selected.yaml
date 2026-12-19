@@ -1,0 +1,12 @@
+direction: 2
+candidate: 2
+notes: >-
+  Selected direction-2/2 (Gemini Nano Banana 3): an isometric layered ortho-map
+  prism (Survey Ember diamond over Telemetry Teal and Obsidian Slate chevrons)
+  topped by an aerial survey beacon. Three bold flat shapes plus a single beacon
+  dot survive down to 16px favicon scale cleanly, map directly to Drone Hub's
+  layered geospatial architecture (satellite base, elevation/DSM, orthomosaic +
+  aerial capture point), and align with the Survey Ember + Telemetry Teal +
+  Obsidian Slate brand palette. Redrawn by hand as a pure geometric 64x64 SVG
+  with theme-aware dark/light colors and dropped micro-crosses for crisp small
+  sizes.

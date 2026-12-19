@@ -692,7 +692,7 @@ export function Model3D({ model, onLoadError, className }: Model3DProps) {
           intercepts clicks over the panel itself, leaving the rest of the
           canvas free for orbit/measure clicks. */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="pointer-events-auto absolute top-3 right-3 flex w-56 flex-col gap-2 rounded-xl border border-border bg-surface/90 p-3 text-xs text-foreground shadow-lg backdrop-blur">
+        <div className="pointer-events-auto absolute top-3 right-3 flex w-44 max-w-[calc(100%-1.5rem)] flex-col sm:w-56 gap-2 rounded-xl border border-border bg-surface/90 p-3 text-xs text-foreground shadow-lg backdrop-blur">
           <div className="flex items-center justify-between gap-2">
             <span className="font-medium">Controls</span>
             <button
@@ -702,7 +702,7 @@ export function Model3D({ model, onLoadError, className }: Model3DProps) {
               className={cx(
                 "rounded-full border px-2 py-1 text-[11px] font-medium transition-colors",
                 measureMode
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent-solid bg-accent-solid text-white"
                   : "border-border text-foreground hover:border-accent hover:text-accent",
               )}
             >

@@ -136,9 +136,13 @@ sys.exit(0 if ok else 1)
       try {
         execFileSync("python3", ["-c", script], { stdio: "pipe" });
       } catch (err: unknown) {
-        const e = err as { code?: string; status?: number };
+        const e = err as { code?: string; status?: number; stderr?: Buffer | string };
         if (e.code === "ENOENT") {
           // python3 not on PATH in this environment - skip rather than fail.
+          return;
+        }
+        if (String(e.stderr ?? "").includes("ModuleNotFoundError")) {
+          // python3 present but rio-cogeo not installed - skip rather than fail.
           return;
         }
         throw new Error(`${file} failed rio-cogeo strict COG validation`);

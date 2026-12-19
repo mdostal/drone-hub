@@ -13,13 +13,22 @@ and doc page from the root `/` page of a running instance of this app.
 
 ## Components
 
-| Component | What it does |
-|---|---|
-| `<LayerViewer>` | Toggleable, opacity-controlled georeferenced overlays (ortho/hillshade/boundary) draped on a satellite base map (MapLibre GL). |
-| `<Model3D>` | Orbit-and-measure 3D mesh/point-cloud viewer (react-three-fiber). |
-| `<LandOverlay>` | A geo-anchored 3D model composited directly onto `<LayerViewer>`'s map at a real lat/lon. |
-| `<VideoTour>` | Scrollytelling walkthrough — steps a floor plan through doorway-linked video clips. |
-| `<VoxelTerrain>` | Blocky, Minecraft-style terrain renderer built from a heightmap grid, with a real downloadable Sponge Schematic (`.schem`) export. |
+| Component | Category | What it does |
+|---|---|---|
+| `<LayerViewer>` | Spatial & 3D | Toggleable, opacity-controlled georeferenced overlays (ortho/hillshade/boundary) draped on a satellite base map (MapLibre GL), with swipe-compare, GPS align, and measurement. |
+| `<Model3D>` | Spatial & 3D | Lazy-loaded orbit-and-measure 3D mesh/point-cloud viewer (react-three-fiber). |
+| `<LandOverlay>` | Spatial & 3D | A geo-anchored 3D model composited directly onto `<LayerViewer>`'s map at a real lat/lon. |
+| `<VoxelTerrain>` | Spatial & 3D | Lazy-loaded blocky, Minecraft-style terrain renderer built from a heightmap grid. |
+| `<MinecraftExport>` | Spatial & 3D | Real, spec-compliant Minecraft Sponge Schematic (`.schem`) generator from a `VoxelGrid`. |
+| `<ContentEngine>` | Spatial & 3D | Composed per-property page combining `VoxelTerrain`, engineering notes, and flight telemetry. |
+| `<VideoTour>` | Video & Media | Scrollytelling walkthrough — steps a floor plan through doorway-linked video clips. |
+| `<VideoAnnotator>` | Video & Media | Frame scrubber and zoomable canvas for shapes, points, labels, and PNG export. |
+| `<TourBuilder>` | Video & Media | Visual floor-plan authoring studio that exports validated `tour.json` manifests. |
+| `<Gallery>` | Video & Media | Keyboard-accessible photo carousel (Embla) with swipe gestures and dot indicators. |
+| `<FlightCoverageAnalyzer>` | Pipeline & Ops | Judges nadir drone GPS passes for photogrammetric overlap and coverage verdicts. |
+| `<FileUpload>` | Pipeline & Ops | Generic drag-and-drop and click-to-browse file picker primitive (zero runtime deps). |
+| `<FileList>` | Pipeline & Ops | Typed manifest file list with content-type icons and direct download links. |
+| `<ProcessingStatus>` | Pipeline & Ops | Typed `queued` / `processing` / `done` / `error` status and progress indicator. |
 
 Each component's `docs/components/*.md` file is the full spec/writeup, rendered
 live at `/docs/components/<slug>` when this app is running.

@@ -25,11 +25,11 @@ export interface ProcessingStatusProps {
   className?: string;
 }
 
-const STATUS_META: Record<ProcessingStatusValue, { text: string; dotClassName: string; textClassName: string }> = {
-  queued: { text: "Queued", dotClassName: "bg-muted", textClassName: "text-muted" },
-  processing: { text: "Processing", dotClassName: "bg-accent animate-pulse", textClassName: "text-accent" },
-  done: { text: "Done", dotClassName: "bg-green-500", textClassName: "text-green-600 dark:text-green-400" },
-  error: { text: "Error", dotClassName: "bg-red-500", textClassName: "text-red-600 dark:text-red-400" },
+const STATUS_META: Record<ProcessingStatusValue, { text: string; symbol: string; dotClassName: string; textClassName: string }> = {
+  queued: { text: "Queued", symbol: "○", dotClassName: "bg-muted", textClassName: "text-muted" },
+  processing: { text: "Processing", symbol: "◐", dotClassName: "bg-accent-solid motion-safe:animate-pulse", textClassName: "text-accent" },
+  done: { text: "Done", symbol: "✓", dotClassName: "bg-green-700 dark:bg-green-400", textClassName: "text-green-700 dark:text-green-400" },
+  error: { text: "Error", symbol: "✕", dotClassName: "bg-red-700 dark:bg-red-400", textClassName: "text-red-700 dark:text-red-400" },
 };
 
 /** Clamps a fraction into [0, 1] — a caller-supplied `progress` outside
@@ -52,7 +52,7 @@ export function ProcessingStatus({ status, progress, label, className }: Process
       className={["flex flex-col gap-1.5", className].filter(Boolean).join(" ")}
     >
       <div className="flex items-center gap-2">
-        <span aria-hidden="true" className={["h-2.5 w-2.5 shrink-0 rounded-full", meta.dotClassName].join(" ")} />
+        <span aria-hidden="true" className={["inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white dark:text-background", meta.dotClassName].join(" ")}>{meta.symbol}</span>
         {label && <span className="truncate text-sm font-medium text-foreground">{label}</span>}
         <span className={["text-sm font-medium", meta.textClassName].join(" ")}>
           {meta.text}

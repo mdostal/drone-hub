@@ -11,6 +11,7 @@
 // real upload confirmation.
 import { useState } from "react";
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { FileUpload } from "@/components/FileUpload";
 
 const USAGE_CODE = `import { FileUpload } from "@/components/FileUpload";
@@ -26,8 +27,14 @@ export default function FileUploadShowcasePage() {
   const [selectedNames, setSelectedNames] = useState<string[]>([]);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["file-upload"].category}
+        dataBadge={CATALOG_BY_SLUG["file-upload"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["file-upload"].controlsHint}
+        install={CATALOG_BY_SLUG["file-upload"].installCmd}
+        componentPath={CATALOG_BY_SLUG["file-upload"].componentPath}
+        docHref={CATALOG_BY_SLUG["file-upload"].docHref}
         title="FileUpload"
         description="A drag-and-drop + click-to-browse target. Hands the caller a plain File[] via onFilesSelected — no upload logic of its own."
         demo={

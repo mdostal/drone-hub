@@ -90,7 +90,7 @@ export function EnginePageClient({
         <Link
           href={`/api/minecraft-export?slug=${encodeURIComponent(slug)}`}
           download
-          className="inline-flex w-fit items-center gap-2 rounded-xl border border-accent bg-accent px-4 py-2 text-sm font-medium text-white transition hover:border-accent-dark hover:bg-accent-dark"
+          className="inline-flex w-fit items-center gap-2 rounded-xl border border-accent-solid bg-accent-solid px-4 py-2 text-sm font-medium text-white transition hover:border-accent-dark hover:bg-accent-dark"
         >
           Download for Minecraft
         </Link>

@@ -9,6 +9,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { LayerControl } from "@/components/LayerViewer";
 import type { LayerDef, LayerViewerHandle } from "@/components/LayerViewer";
 import { withBasePath } from "@/lib/base-path";
@@ -85,6 +86,7 @@ export default function LayerViewerShowcasePage() {
   const viewerRef = useRef<LayerViewerHandle>(null);
   const [layers, setLayers] = useState<LayerDef[]>([]);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
   // Compare/Align toggle — see ExtraTool's own comment above for why these
   // two (unlike Measure/Annotate, which are always-on inside <LayerViewer>
   // itself) are mounted conditionally by THIS page, mutually exclusive with
@@ -105,74 +107,73 @@ export default function LayerViewerShowcasePage() {
   });
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["layer-viewer"].category}
+        dataBadge={CATALOG_BY_SLUG["layer-viewer"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["layer-viewer"].controlsHint}
+        install={CATALOG_BY_SLUG["layer-viewer"].installCmd}
+        componentPath={CATALOG_BY_SLUG["layer-viewer"].componentPath}
+        docHref={CATALOG_BY_SLUG["layer-viewer"].docHref}
         title="LayerViewer"
         description="Toggleable, opacity-controlled georeferenced overlays draped on a satellite base map — plus click-to-measure, point/line/polygon annotation, a two-layer compare swipe, and a manual GPS-drift alignment nudge."
         demo={
-          <div className="relative h-[480px] w-full overflow-hidden rounded-xl bg-background">
-            <LayerViewer
-              ref={viewerRef}
-              manifest={withBasePath("/layer-viewer-samples/2806-prado/layers.json")}
-              onLayersChange={setLayers}
-              onFullscreenChange={setIsFullscreen}
-            />
-            {/* Compare/Align — separate siblings, mounted only while
-                selected via the toolbar below (mutually exclusive with each
-                other, and layered on TOP of <LayerViewer>'s own Measure/
-                Annotate panels since neither reaches into the real map the
-                way this pair's own ghost/comparison panes do — see
-                docs/components/layer-viewer.md's "Phase 2 tools" section). */}
-            {extraTool === "compare" && (
-              <CompareSwipe viewerRef={viewerRef} layers={layers} layerA="ortho" layerB="hillshade" />
-            )}
-            {extraTool === "align" && <AlignControl viewerRef={viewerRef} layers={layers} />}
-            <div className="pointer-events-auto absolute right-3 top-3 bottom-3 flex flex-col items-end gap-2">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Compare or align tool">
+                {(["compare", "align"] as const).map((tool) => (
+                  <button
+                    key={tool}
+                    type="button"
+                    onClick={() => setExtraTool((prev) => (prev === tool ? "none" : tool))}
+                    aria-pressed={extraTool === tool}
+                    className={`min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
+                      extraTool === tool
+                        ? "border-accent-solid bg-accent-solid text-white"
+                        : "border-border bg-surface-raised text-foreground hover:border-accent hover:text-accent"
+                    }`}
+                  >
+                    {tool === "compare" ? "Swipe Compare" : "GPS Align"}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setLayersOpen((open) => !open)}
+                  aria-expanded={layersOpen}
+                  className="min-h-[36px] rounded-lg border border-border bg-surface-raised px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  Layers{layers.length > 0 ? ` (${layers.length})` : ""} · {layersOpen ? "Hide" : "Show"}
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => viewerRef.current?.toggleFullscreen()}
                 aria-pressed={isFullscreen}
-                className="shrink-0 rounded-lg border border-border bg-surface/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-lg backdrop-blur transition-colors hover:border-accent hover:text-accent"
+                className="min-h-[36px] shrink-0 rounded-lg border border-border bg-surface-raised px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
               </button>
-              {/* Compare/Align toolbar — a small legend/help panel matching
-                  <LayerViewer>'s own Measure/Annotate panels' "Toggle X to
-                  do Y" wording style (LayerViewer.tsx's Measure panel:
-                  "Toggle Measure to place points" / "Click two points to
-                  measure"). Toggling one selects it and deselects the
-                  other (or clears the selection entirely if the
-                  already-active one is clicked again) — same "click active
-                  to turn off" affordance <LayerViewer>'s own Annotate
-                  toolbar uses. */}
-              <div className="flex w-56 flex-col gap-2 rounded-xl border border-border bg-surface/90 p-3 text-xs text-foreground shadow-lg backdrop-blur">
-                <span className="font-medium">Compare / Align</span>
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Compare or align tool">
-                  {(["compare", "align"] as const).map((tool) => (
-                    <button
-                      key={tool}
-                      type="button"
-                      onClick={() => setExtraTool((prev) => (prev === tool ? "none" : tool))}
-                      aria-pressed={extraTool === tool}
-                      className={`rounded-full border px-2 py-1 text-[11px] font-medium capitalize transition-colors ${
-                        extraTool === tool
-                          ? "border-accent bg-accent text-white"
-                          : "border-border text-foreground hover:border-accent hover:text-accent"
-                      }`}
-                    >
-                      {tool}
-                    </button>
-                  ))}
-                </div>
-                {extraTool === "compare" && <span className="text-muted">Drag the divider to compare ortho vs. hillshade</span>}
-                {extraTool === "align" && <span className="text-muted">Use the D-pad to nudge the selected layer's GPS registration</span>}
-                {extraTool === "none" && <span className="text-muted">Toggle Compare or Align to try them</span>}
-              </div>
-              <LayerControl
-                layers={layers}
-                onToggle={(id, toggle) => viewerRef.current?.toggleLayer(id, toggle)}
-                onOpacityChange={(id, opacity) => viewerRef.current?.setOpacity(id, opacity)}
+            </div>
+            <div className="relative h-[380px] w-full max-w-full overflow-hidden rounded-xl border border-border bg-background sm:h-[480px]">
+              <LayerViewer
+                ref={viewerRef}
+                manifest={withBasePath("/layer-viewer-samples/2806-prado/layers.json")}
+                onLayersChange={setLayers}
+                onFullscreenChange={setIsFullscreen}
               />
+              {extraTool === "compare" && (
+                <CompareSwipe viewerRef={viewerRef} layers={layers} layerA="ortho" layerB="hillshade" />
+              )}
+              {extraTool === "align" && <AlignControl viewerRef={viewerRef} layers={layers} />}
+              {layersOpen && (
+                <div className="pointer-events-auto absolute right-3 top-3">
+                  <LayerControl
+                    layers={layers}
+                    onToggle={(id, toggle) => viewerRef.current?.toggleLayer(id, toggle)}
+                    onOpacityChange={(id, opacity) => viewerRef.current?.setOpacity(id, opacity)}
+                  />
+                </div>
+              )}
             </div>
           </div>
         }

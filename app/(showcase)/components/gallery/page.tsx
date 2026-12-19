@@ -18,6 +18,7 @@
 // API at module scope) — so this mounts it directly, same as
 // app/(showcase)/components/file-list/page.tsx.
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { Gallery } from "@/components/Gallery";
 import type { GalleryImage } from "@/components/Gallery";
 import { withBasePath } from "@/lib/base-path";
@@ -46,8 +47,14 @@ const images: GalleryImage[] = [
 
 export default function GalleryShowcasePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["gallery"].category}
+        dataBadge={CATALOG_BY_SLUG["gallery"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["gallery"].controlsHint}
+        install={CATALOG_BY_SLUG["gallery"].installCmd}
+        componentPath={CATALOG_BY_SLUG["gallery"].componentPath}
+        docHref={CATALOG_BY_SLUG["gallery"].docHref}
         title="Gallery"
         description="Plain shots carousel — prev/next, arrow-key nav, and dot indicators over a fixed image list. Demoed against 2806 Prado St's own interior stills."
         demo={<Gallery images={SAMPLE_IMAGES} />}

@@ -1230,7 +1230,7 @@ export const LayerViewer = forwardRef<LayerViewerHandle, LayerViewerProps>(funct
               className={cx(
                 "rounded-full border px-2 py-1 text-[11px] font-medium transition-colors",
                 measureMode
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent-solid bg-accent-solid text-white"
                   : "border-border text-foreground hover:border-accent hover:text-accent",
               )}
             >
@@ -1284,7 +1284,7 @@ export const LayerViewer = forwardRef<LayerViewerHandle, LayerViewerProps>(funct
                 className={cx(
                   "rounded-full border px-2 py-1 text-[11px] font-medium transition-colors",
                   annotationMode === mode
-                    ? "border-accent bg-accent text-white"
+                    ? "border-accent-solid bg-accent-solid text-white"
                     : "border-border text-foreground hover:border-accent hover:text-accent",
                 )}
               >

@@ -1,0 +1,101 @@
+# Drone Hub — Canonical Brand System
+# Derived non-interactively from the Drone Hub product, README, and existing
+# mdostal-family burnt-orange + obsidian-slate palette, upgraded for strict
+# WCAG AA/APCA contrast across both dark and light themes.
+
+product:
+  name: "Drone Hub"
+  package: "@dostal/framework"
+  tagline: "Own the viewer. Buy only compute."
+  summary: >-
+    Shadcn-style React component framework for drone property intelligence —
+    georeferenced map layers, 3D photogrammetry meshes, geo-anchored overlays,
+    video walkthroughs, and Minecraft terrain voxelizers, each with a live demo
+    and copy-paste usage snippet.
+
+assumptions:
+  - "Preserves the mdostal tools family warm burnt-orange accent lineage while adjusting light-mode text/CTA shade to #C2410C (>= 5.18:1 on #FFFFFF) and dark-mode interactive ember to #F97316 (>= 6.5:1 on #131316) so every surface passes WCAG AA + APCA."
+  - "Adds Telemetry Teal (#0F766E light / #2DD4BF dark) as a technical secondary accent evoking LiDAR elevation bands and RTK flight grids."
+  - "Pairs Inter for UI clarity with JetBrains Mono for coordinate readouts, CLI install commands, and React usage snippets."
+  - "No existing custom logo (only default favicon.ico), so a hand-crafted geometric SVG mark will be shipped after image-backed logo exploration."
+
+colors:
+  primary:
+    name: "Survey Ember"
+    hex: "#C2410C"
+    rgb: "rgb(194, 65, 12)"
+    cmyk: "cmyk(0, 66, 94, 24)"
+    pms: "PMS 1675 C"
+    usage: "Primary CTAs, solid buttons with white text (5.18:1), and light-mode accent links; pairs with Signal Ember (#F97316) for dark-mode interactive accents."
+    dark_hex: "#F97316"
+    hover_hex: "#9A3412"
+  secondary:
+    name: "Telemetry Teal"
+    hex: "#0F766E"
+    rgb: "rgb(15, 118, 110)"
+    cmyk: "cmyk(87, 0, 7, 54)"
+    pms: "PMS 7474 C"
+    usage: "Secondary highlights, LiDAR/geospatial category tags, live telemetry badges, and interactive map focus rings; pairs with #2DD4BF in dark mode."
+    dark_hex: "#2DD4BF"
+  neutral:
+    name: "Obsidian Slate"
+    hex: "#18181B"
+    rgb: "rgb(24, 24, 27)"
+    cmyk: "cmyk(11, 11, 0, 89)"
+    pms: "PMS Neutral Black C"
+    usage: "Primary foreground text on light surfaces and deep canvas base (#09090B) in dark mode; muted copy uses #4B5563 (light) and #A1A1AA (dark)."
+    muted_light_hex: "#4B5563"
+    muted_dark_hex: "#A1A1AA"
+  surface:
+    name: "Survey Paper"
+    hex: "#F8F9FA"
+    rgb: "rgb(248, 249, 250)"
+    cmyk: "cmyk(1, 0, 0, 2)"
+    pms: "PMS Cool Gray 1 C"
+    usage: "Light-mode page background with #FFFFFF elevated cards and #E2E8F0 drafting borders; in dark mode maps to #09090B canvas, #131316 cards, and #27272A borders."
+    card_light_hex: "#FFFFFF"
+    dark_canvas_hex: "#09090B"
+    dark_card_hex: "#131316"
+
+typography:
+  heading_font: "Inter"
+  body_font: "Inter"
+  mono_font: "JetBrains Mono"
+  scale: [12, 14, 16, 20, 24, 32, 40]
+  weights:
+    - weight: 400
+      name: "Regular"
+      usage: "Body copy, component descriptions, documentation prose"
+    - weight: 500
+      name: "Medium"
+      usage: "Navigation pills, category filters, control labels, badges"
+    - weight: 600
+      name: "SemiBold"
+      usage: "Component titles, section headers, dialog titles"
+    - weight: 700
+      name: "Bold"
+      usage: "Hero headlines, metric callouts, primary CTAs"
+  usage_guidance: "Use Inter for all UI headings and reading text with tight display tracking (-0.025em) on hero/section headings; use JetBrains Mono with tabular numerals for coordinates, telemetry, install snippets, and JSX code."
+
+spacing:
+  base: 4
+  scale: [4, 8, 12, 16, 24, 32, 48, 64]
+
+radius:
+  small: 6
+  medium: 10
+  large: 12
+  full: 9999
+
+personality:
+  statement: "Precision aerial cartography meets copy-paste developer ergonomics — grounded, transparent, and built for real drone data."
+  tone: "Precise, technical, open-source, grounded, pragmatic"
+  voice_principles:
+    - "Lead with working interactive demos and copyable React code, never marketing fluff."
+    - "Label real photogrammetry and synthetic fixtures honestly — engineering trust comes from transparency."
+    - "Treat heavy WebGL and geospatial canvases with respect: fast initial paint, explicit controls, zero mobile overflow."
+
+concept_directions:
+  - "geometric minimal quadcopter reticle crosshair over layered map tile"
+  - "isometric layered ortho-map prism with aerial survey beacon dot"
+  - "angular drone-hub monogram emblem combining D and H with topographic contour"

@@ -14,6 +14,7 @@
 // <FileList> itself must stay basePath-agnostic — see FileList.tsx's
 // header comment and lib/base-path.ts's own header comment for why.
 import { ComponentShowcase } from "@/components/showcase";
+import { CATALOG_BY_SLUG } from "@/lib/component-catalog";
 import { FileList } from "@/components/FileList";
 import type { FileEntry } from "@/components/FileList";
 import { withBasePath } from "@/lib/base-path";
@@ -46,8 +47,14 @@ const files: FileEntry[] = [
 
 export default function FileListShowcasePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 p-8">
+    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-4 py-6 sm:px-8 sm:py-8">
       <ComponentShowcase
+        category={CATALOG_BY_SLUG["file-list"].category}
+        dataBadge={CATALOG_BY_SLUG["file-list"].dataBadge}
+        controlsHint={CATALOG_BY_SLUG["file-list"].controlsHint}
+        install={CATALOG_BY_SLUG["file-list"].installCmd}
+        componentPath={CATALOG_BY_SLUG["file-list"].componentPath}
+        docHref={CATALOG_BY_SLUG["file-list"].docHref}
         title="FileList"
         description="Given a typed manifest of already-resolved file URLs, renders an icon/label-by-content-type list with a real download link per file."
         demo={<FileList files={SAMPLE_FILES} />}

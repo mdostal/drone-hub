@@ -23,6 +23,8 @@ public/property-samples/
 # hive runtime state — local only, except tracked epics + CONTEXT.md (allowlist below)
 .pHive/*
 !.pHive/CONTEXT.md
+!.pHive/brand/
+!.pHive/brand/**
 !.pHive/epics/
 .pHive/epics/*
 !.pHive/epics/video-tour/
