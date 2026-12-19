@@ -1,0 +1,8 @@
+/* Drone Hub docs: motion-kit tokens. Loaded after motion-kit.css so these win. */
+:root {
+  --mk-fast: 150ms;
+  --mk-base: 240ms;
+  --mk-slow: 480ms;
+  --mk-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mk-rest-shadow: none;
+}

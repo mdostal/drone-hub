@@ -1,0 +1,1615 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Copy-paste React component framework for drone property intelligence — maps, 3D meshes, video walkthroughs, and Minecraft terrain exporters.">
+      
+      
+      
+        <link rel="canonical" href="https://mdostal.github.io/drone-hub/components/voxel-terrain/">
+      
+      
+        <link rel="prev" href="../land-overlay/">
+      
+      
+        <link rel="next" href="../content-engine/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon-32.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>VoxelTerrain - Drone Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/motion-kit.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/motion.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" content="#131316">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Drone Hub">
+  <meta property="og:title" content="VoxelTerrain · Drone Hub">
+  <meta property="og:description" content="Copy-paste React component framework for drone property intelligence — maps, 3D meshes, video walkthroughs, and Minecraft terrain exporters.">
+  <meta property="og:url" content="https://mdostal.github.io/drone-hub/components/voxel-terrain/">
+  <meta property="og:image" content="https://mdostal.github.io/drone-hub/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Drone Hub: drop-in React components for drone property intelligence, with a layered map schematic.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#voxelterrain-voxelstructure-blocky-voxel-terrain-renderer-hive-spec" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Drone Hub" class="md-header__button md-logo" aria-label="Drone Hub" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Drone Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VoxelTerrain
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mdostal/drone-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdostal/drone-hub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Drone Hub" class="md-nav__button md-logo" aria-label="Drone Hub" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Drone Hub
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mdostal/drone-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdostal/drone-hub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install & Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial & 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Spatial & 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layer-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LayerViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../land-overlay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LandOverlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VoxelTerrain
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VoxelTerrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-operator-intent-honor-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why (operator intent — honor this)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-type-voxelgrid-libvoxel-typests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data type — VoxelGrid (lib/voxel-types.ts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heightmap-data-prep-offline-script-real-terrain-tuned-by-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heightmap data prep — offline script, real terrain, tuned by observation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-components-voxelterrain-voxelstructure-componentsvoxelterrain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The components — &lt;VoxelTerrain&gt; / &lt;VoxelStructure&gt; (components/VoxelTerrain/)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The components — &lt;VoxelTerrain&gt; / &lt;VoxelStructure&gt; (components/VoxelTerrain/)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#height-band-coloring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Height-band coloring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instancing-the-performance-requirement-verified-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instancing — the performance requirement, verified live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pure-unit-tested-core-vs-the-webgl-dependent-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pure, unit-tested core vs. the WebGL-dependent shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#real-data-update-2806-prado-real-georeferenced-fix-story" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real data update (2806 Prado, real georeferenced-fix story)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Real data update (2806 Prado, real georeferenced-fix story)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v2-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2 update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../content-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ContentEngine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minecraft-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MinecraftExport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video & Media
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Video & Media
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-tour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VideoTour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-annotator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VideoAnnotator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tour-builder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TourBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gallery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline & Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pipeline & Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flight-coverage-analyzer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlightCoverageAnalyzer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-upload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FileUpload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FileList
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processing-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ProcessingStatus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-operator-intent-honor-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why (operator intent — honor this)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-type-voxelgrid-libvoxel-typests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data type — VoxelGrid (lib/voxel-types.ts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heightmap-data-prep-offline-script-real-terrain-tuned-by-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heightmap data prep — offline script, real terrain, tuned by observation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-components-voxelterrain-voxelstructure-componentsvoxelterrain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The components — &lt;VoxelTerrain&gt; / &lt;VoxelStructure&gt; (components/VoxelTerrain/)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The components — &lt;VoxelTerrain&gt; / &lt;VoxelStructure&gt; (components/VoxelTerrain/)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#height-band-coloring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Height-band coloring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instancing-the-performance-requirement-verified-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instancing — the performance requirement, verified live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pure-unit-tested-core-vs-the-webgl-dependent-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pure, unit-tested core vs. the WebGL-dependent shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#real-data-update-2806-prado-real-georeferenced-fix-story" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real data update (2806 Prado, real georeferenced-fix story)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Real data update (2806 Prado, real georeferenced-fix story)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v2-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2 update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="voxelterrain-voxelstructure-blocky-voxel-terrain-renderer-hive-spec"><code>&lt;VoxelTerrain&gt;</code> + <code>&lt;VoxelStructure&gt;</code> — blocky voxel terrain renderer (hive spec)</h1>
+<blockquote>
+<p>Render a <code>VoxelGrid</code> (a flat integer height-per-cell grid) as a Minecraft-style
+blocky terrain — instanced cubes, height-banded color, orbit-controllable — with an
+optional procedural structure (a simple house silhouette) resting on top. Plug-and-play,
+importable into personal-site, publicly showcased at <code>/components/voxel-terrain</code> (not
+gated — see <code>docs/components/content-engine.md</code> for the one gated page that also uses
+this component).</p>
+</blockquote>
+<p><strong>Design discussion (RESOLVED architecture — read first):</strong>
+<code>.pHive/epics/minecraft-content-engine/docs/design-discussion.md</code> — this doc documents
+those decisions, it does not re-derive them.</p>
+<h2 id="why-operator-intent-honor-this">Why (operator intent — honor this)</h2>
+<p>The operator's own framing (CLAUDE.md's 2026-08-07 priority order, position 3 of 4):
+"landscape to minecraft so that I can take the 3d model and the landscape and put a
+sample house or structure in place for the content engine where I let people see the
+engineering, the minecraft of it, the flight docs, etc." <code>&lt;VoxelTerrain&gt;</code> is the
+"minecraft of it" half of that; <code>docs/components/content-engine.md</code> covers the page that
+composes it alongside the engineering/flight-log panels.</p>
+<p>This is a <strong>standalone 3D scene</strong>, not a map overlay — unlike the land-overlay epic's
+<code>GeoAnchoredModel</code>/<code>createModelLayer</code> (raw three.js drawn into MapLibre's own WebGL
+context and render loop, see <code>docs/components/land-overlay.md</code>), <code>&lt;VoxelTerrain&gt;</code> reuses
+<code>&lt;Model3D&gt;</code>'s r3f/drei stack (<code>&lt;Canvas&gt;</code> + <code>&lt;Bounds&gt;</code> auto-framing + <code>&lt;OrbitControls&gt;</code>,
+see <code>components/Model3D/Model3D.tsx</code>) because there's no map to composite into here —
+just a mesh in its own canvas, the same shape of problem <code>&lt;Model3D&gt;</code> already solved.</p>
+<h2 id="the-data-type-voxelgrid-libvoxel-typests">The data type — <code>VoxelGrid</code> (<code>lib/voxel-types.ts</code>)</h2>
+<pre><code class="language-ts">export interface VoxelGrid {
+  slug: string;    // stable slug identifying the source property, e.g. &quot;2806-prado&quot;
+  title: string;   // human-readable title
+  size: number;    // grid is size x size cells
+  heights: number[]; // flat row-major array of integer block heights; length === size*size
+}
+</code></pre>
+<p><code>heights[row * size + col]</code> is the block height (a small positive integer, e.g. 1-8) at
+that cell. This is <strong>data shape only</strong> — deliberately no color/material/texture field,
+mirroring <code>lib/layer-types.ts</code>'s <code>LayerDef</code> staying free of rendering detail: coloring is
+<code>&lt;VoxelTerrain&gt;</code>'s own concern (see "Height-band coloring" below), not baked into the
+data. <code>heights.length === size * size</code> is enforced by convention (the type can't express
+it structurally) and checked at runtime by
+<code>public/minecraft-samples/2806-prado/heightmap.json</code>'s own test —
+<code>public/minecraft-samples/2806-prado/heightmap.test.ts</code> — via a hand-written
+<code>assertVoxelGrid</code> runtime type-guard, not just a <code>tsc</code> cast, since a JSON import has no
+literal-type narrowing to check the actual committed values against.</p>
+<h2 id="heightmap-data-prep-offline-script-real-terrain-tuned-by-observation">Heightmap data prep — offline script, real terrain, tuned by observation</h2>
+<p><code>public/minecraft-samples/2806-prado/heightmap.json</code> is derived from real data already in
+this repo: <code>public/layer-viewer-samples/2806-prado/hillshade.tif</code>, the uint8
+synthetic-elevation COG <code>&lt;LayerViewer&gt;</code>'s sample data already established as public-safe.
+<strong>Updated 2026-08-08:</strong> <code>hillshade.tif</code> was reprojected from EPSG:32621 to EPSG:3857 to
+fix a <code>@geomatico/maplibre-cog-protocol</code> bounds bug (see
+<code>docs/components/land-overlay.md</code>'s "Fixed" section) — its pixel dimensions shifted from
+512×512 to 549×522 and its value range from 78–216 to 0–213 as a result of bilinear
+resampling. <code>heightmap.json</code> was regenerated from the reprojected file using the same
+derivation described below, so it stays self-consistent with the committed <code>hillshade.tif</code>.</p>
+<p><strong>Updated again, 2026-08-08 (layerviewer-sample-dataset-overhaul):</strong> <code>hillshade.tif</code> was
+regenerated a second time — as part of a full replacement of the <code>&lt;LayerViewer&gt;</code> sample
+dataset at a new real location (see <code>docs/components/layer-viewer.md</code>'s "Sample data
+provenance" section) — and is now 1268×701 (a portrait aspect matching the new sample
+ortho's own real extent, not square-ish like the two prior versions). <code>heightmap.json</code> was
+regenerated again in lockstep from this file using the same average-pool + quantize
+approach. This exposed a real bug in <code>heightmap.test.ts</code>'s independent re-derivation
+script: it computed a single pooling block size from <code>arr.shape[0]</code> (rows) alone and
+applied it to both axes, which silently assumed a square-ish source grid; against this
+portrait-aspect file the reshape failed outright (701 columns can't cover a
+<code>32 × (1268 // 32) = 1248</code>-wide block). Fixed by computing <code>block_h</code>/<code>block_w</code> separately,
+matching how the JSON is actually derived — see that file's own comment.</p>
+<p>This is deliberately <strong>not</strong> a client-side
+GeoTIFF-decoding dependency — a one-time offline Python/rasterio script (matching the
+pattern already used to generate the hillshade COG itself) does the conversion; only its
+JSON output is committed, per this repo's established throwaway-script convention (the
+script itself was intentionally not committed — see
+<code>.pHive/epics/minecraft-content-engine/stories/minecraft-types-and-heightmap.yaml</code>'s
+<code>do_not</code>).</p>
+<p><strong>The conversion, concretely:</strong></p>
+<ol>
+<li><strong>Average-pool</strong> the 512×512 pixel grid down to a coarser N×N grid — each output cell
+   is the mean of the corresponding block of source pixels (e.g. at 32×32, each cell
+   averages a 16×16 pixel block).</li>
+<li><strong>Quantize</strong> each cell's averaged value from the source's <code>[78, 216]</code> pixel range into
+   a small integer height band, <code>[1, 8]</code> — exactly how Minecraft-style heightmap terrain
+   generation works.</li>
+<li><strong>Write</strong> <code>public/minecraft-samples/2806-prado/heightmap.json</code> conforming to
+   <code>VoxelGrid</code>, <code>slug: "2806-prado"</code>, <code>title</code> reflecting that it's derived sample terrain
+   (not real photogrammetry — 2806 Prado has no real DSM yet, per CLAUDE.md's Phase-0
+   blocker).</li>
+</ol>
+<p><strong>Grid size — 32×32, tuned by lag-1 spatial autocorrelation, not guessed.</strong> The story
+explicitly called for a live-tune-and-document decision (the same precedent as
+land-overlay's model-scale search), not an arbitrary pick. Candidate sizes 8/16/24/32/48/
+64/128 were compared by computing each candidate grid's <strong>lag-1 spatial autocorrelation</strong>
+— the Pearson correlation between the grid and itself shifted by one column, i.e. "how
+similar is a cell to its immediate horizontal neighbor" (the same statistic
+<code>heightmap.test.ts</code>'s "adjacent cells are spatially correlated" test checks against the
+committed grid, threshold <code>&gt; 0.5</code>). Real terrain has high spatial autocorrelation
+(neighboring cells share similar elevation); pixel-level sensor noise does not. Measured:
+<strong>0.536 at size 8 → 0.856 at 32 → 0.925 at 64.</strong> Higher isn't automatically better here —
+16 was visibly too coarse (the hillshade's real ridge/basin structure blurred to mush at
+that resolution), while 64 mostly just re-exposed the source pixel data's own noise floor
+as macro-scale "terrain" rather than adding genuine additional structure, at 4× the voxel
+count (and therefore 4× the draw burden — see "Instancing" below). <strong>32 landed as the real
+terrain-vs-mush/noise sweet spot</strong> — high enough autocorrelation to read as coherent
+terrain, low enough resolution to stay a recognizably <em>blocky</em> Minecraft aesthetic rather
+than a smooth heightfield.</p>
+<p><strong>Verification, not just visual judgment.</strong> <code>heightmap.test.ts</code> (kept, not throwaway — it
+re-runs under <code>npm test</code> and catches drift if the sample data or <code>VoxelGrid</code>'s shape ever
+changes) checks, against the actual committed <code>heightmap.json</code>:</p>
+<ul>
+<li>The shape type-checks as a <code>VoxelGrid</code> and <code>heights.length === size * size === 1024</code>.</li>
+<li>Real variation exists: at least 4 distinct height bands, standard deviation <code>&gt; 0.5</code> (not
+  a flat plateau).</li>
+<li>Adjacent-cell (lag-1) spatial correlation <code>&gt; 0.5</code> (terrain-like, not random per-cell
+  noise).</li>
+<li><strong>Independent re-derivation</strong>: if <code>python3</code>/<code>rasterio</code> are available on the test
+  machine, the test re-reads the actual <code>hillshade.tif</code>, re-pools it to 32×32 in Python,
+  and asserts the result correlates <code>&gt; 0.95</code> with the committed JSON values — proof the
+  committed grid genuinely reflects the real source pixel gradient, not just "any"
+  variation that happens to look plausible. Skipped (not failed) if <code>python3</code> isn't on
+  <code>PATH</code>, matching the layer-viewer sample data's own <code>rio-cogeo</code>-availability skip
+  pattern.</li>
+</ul>
+<h2 id="the-components-voxelterrain-voxelstructure-componentsvoxelterrain">The components — <code>&lt;VoxelTerrain&gt;</code> / <code>&lt;VoxelStructure&gt;</code> (<code>components/VoxelTerrain/</code>)</h2>
+<pre><code class="language-tsx">import { VoxelTerrain, VoxelStructure } from &quot;@/components/VoxelTerrain&quot;;
+import type { VoxelGrid } from &quot;@/lib/voxel-types&quot;;
+import sampleGrid from &quot;@/public/minecraft-samples/2806-prado/heightmap.json&quot;;
+
+const grid = sampleGrid as VoxelGrid;
+
+&lt;VoxelTerrain grid={grid}&gt;
+  &lt;VoxelStructure grid={grid} gridX={16} gridZ={16} /&gt;
+&lt;/VoxelTerrain&gt;
+</code></pre>
+<pre><code class="language-ts">export interface VoxelTerrainProps {
+  grid: VoxelGrid;
+  /** Rendered inside the SAME &lt;Canvas&gt;/&lt;Bounds&gt; as the terrain — the slot
+   *  &lt;VoxelStructure&gt; (or any other r3f content) composes into. */
+  children?: ReactNode;
+  className?: string;
+}
+
+export interface VoxelStructureProps {
+  /** The SAME grid passed to the enclosing &lt;VoxelTerrain&gt; — used to look up the
+   *  terrain height at (gridX, gridZ) so the house rests on top of it, not floating
+   *  above or sunk into it. */
+  grid: VoxelGrid;
+  gridX: number;   // grid column (0-indexed) the house is centered on
+  gridZ: number;   // grid row (0-indexed) the house is centered on
+  width?: number;   // footprint width in blocks (X axis). default 5
+  depth?: number;   // footprint depth in blocks (Z axis). default 5
+  wallHeight?: number; // wall height in blocks, before the roof starts. default 3
+}
+</code></pre>
+<p><strong><code>&lt;VoxelTerrain&gt;</code></strong> owns the <code>&lt;Canvas&gt;</code>: a two-light rig (ambient + directional, same
+"glTF/PBR materials render solid black with zero lights" lesson land-overlay's showcase
+story learned live, applied here from the start rather than rediscovered), an initial
+camera position roughly proportional to <code>grid.size</code> (so the pre-<code>&lt;Bounds&gt;</code>-fit frame isn't
+wildly off), and <code>&lt;Bounds fit clip observe margin={1.2}&gt;</code> wrapping both the terrain and
+<code>children</code> — the same auto-framing convention <code>&lt;Model3D&gt;</code> established, fitting the camera
+to the rendered content's actual bounding box on mount and re-fitting if it changes.
+<code>&lt;OrbitControls makeDefault /&gt;</code> registers as the r3f store's active controls so <code>&lt;Bounds&gt;</code>'s
+fit animation and orbit controls cooperate instead of fighting, again mirroring
+<code>&lt;Model3D&gt;</code>.</p>
+<p><strong><code>&lt;VoxelStructure&gt;</code> is not a standalone component</strong> — it's an r3f element with no
+<code>&lt;Canvas&gt;</code> of its own, meant to render as a <em>child</em> of <code>&lt;VoxelTerrain&gt;</code> so it shares that
+Canvas's WebGL context, camera, and <code>&lt;Bounds&gt;</code> auto-framing (mounting it outside a
+<code>&lt;VoxelTerrain&gt;</code> throws — r3f elements like <code>&lt;instancedMesh&gt;</code> only exist inside a Canvas's
+render tree). It requires the <em>same</em> <code>grid</code> prop as the enclosing <code>&lt;VoxelTerrain&gt;</code> — not
+just <code>gridX</code>/<code>gridZ</code> — specifically so it can look up the terrain's own height at that
+cell (<code>heightAt</code> in <code>voxel-geometry.ts</code>) and stack its walls starting exactly there; this
+is what guarantees the house sits <em>on</em> the terrain surface rather than floating above or
+sinking into it, using the identical <code>gridToWorldX</code>/<code>gridToWorldZ</code>/level-to-Y math
+<code>&lt;VoxelTerrain&gt;</code> uses for its own ground blocks, not an independently-guessed offset.</p>
+<p><strong>The house shape</strong> (<code>buildHouseBlocks</code> in <code>voxel-geometry.ts</code>): a hollow-perimeter box for
+walls (<code>width</code> × <code>depth</code> footprint, <code>wallHeight</code> blocks tall — hollow, not solid, so it
+reads as walls rather than a filled block), topped by a stepped pyramid roof that shrinks
+by one cube per side per level until it caps out (or the footprint can't shrink further).
+Procedural cubes only, deliberately <strong>not</strong> a reused glTF (unlike land-overlay's reused
+sample duck) — the design discussion records this as a genuine visual/technical fit call,
+not just "avoid a new asset": a smooth-shaded organic model sitting on a blocky voxel
+terrain would look like an import mistake, while a procedural block-house reuses the exact
+same cube-instancing primitive the terrain itself needs, and is the only option that's
+visually consistent with the blocky aesthetic by construction. No Minecraft assets or
+textures are used or needed anywhere in this component family — it's an original blocky
+look, not an emulator.</p>
+<h3 id="height-band-coloring">Height-band coloring</h3>
+<p><code>heightBandColor(level)</code> in <code>voxel-geometry.ts</code> colors a block by its <strong>stacked level</strong>
+within its column (1 = the ground layer, increasing upward) — not by the column's total
+height. A small, fixed 3-band palette: grass-green (levels 1–3) → dirt-brown (4–5) →
+stone-grey (6+). This is what gives tall columns a layered look (valleys/low ground read
+green, peaks read grey, matching how real terrain actually looks) instead of every block
+in a tall column being uniformly colored by that column's max height.</p>
+<h3 id="instancing-the-performance-requirement-verified-live">Instancing — the performance requirement, verified live</h3>
+<p>A 32×32 grid with height-stacking is several thousand cubes (the real sample: 4,000+
+terrain blocks), plus ~80 more for the house structure. Rendering one <code>THREE.Mesh</code> per
+cube at that count is not a style choice to avoid — it's a genuine performance floor the
+design discussion flagged explicitly ("a real requirement, not a preference... this should
+be verified live, not just assumed correct because the code compiles"). Both
+<code>&lt;VoxelTerrain&gt;</code> and <code>&lt;VoxelStructure&gt;</code> render through the same shared primitive,
+<code>VoxelInstances</code> (an internal, non-exported function in <code>VoxelTerrain.tsx</code>, deliberately
+reused by both rather than each component inventing its own instancing path): it wraps
+drei's <code>&lt;Instances&gt;</code>/<code>&lt;Instance&gt;</code> — a thin API over a single <code>THREE.InstancedMesh</code> — around
+a flat list of <code>{position, color}</code> placements (<code>voxel-geometry.ts</code>'s <code>buildTerrainBlocks</code>/
+<code>buildHouseBlocks</code>), producing <strong>one draw call per block list</strong>, not one per cube.</p>
+<p><strong>How this was actually verified</strong> (not just "the code calls <code>&lt;Instances&gt;</code>, so it must be
+fine"): live, against the real running dev-preview route, by monkey-patching
+<code>WebGLRenderingContext.prototype.draw*</code> (the actual GL draw-call entry points) and
+counting invocations for a full scene render. Result: <strong>4 instanced draw calls total, 0
+plain per-cube draw calls</strong>, for a scene with 4,000+ terrain blocks plus ~80 house blocks
+— direct evidence the <code>&lt;Instances&gt;</code> wrapper is genuinely producing instanced GL calls, not
+silently falling back to a mesh-per-cube path if drei's API were ever misused. The same
+live pass also confirmed: real height variation visibly renders as green/brown/grey bands,
+the house sits on the terrain surface (not floating or embedded), drag/scroll genuinely
+rotate/zoom the view (the rendered frame changed materially in response), and there's no
+multi-second freeze on mount (~445ms to the first real frame, <code>requestAnimationFrame</code> kept
+firing afterward) — the story's live jank-check proxy. This numeric-verification-over-
+code-inspection approach is the same discipline the land-overlay epic established for its
+own hardest-to-get-wrong rendering work (see <code>docs/components/land-overlay.md</code>'s "numeric
+verification approach").</p>
+<h3 id="the-pure-unit-tested-core-vs-the-webgl-dependent-shell">The pure, unit-tested core vs. the WebGL-dependent shell</h3>
+<p><code>voxel-geometry.ts</code> deliberately holds every piece of logic that doesn't need a live
+Canvas/WebGL context — <code>gridToWorldX</code>/<code>gridToWorldZ</code> (grid-cell → world-space centering),
+<code>heightAt</code> (grid-index lookup, throws on an out-of-bounds cell rather than silently
+clamping — a mis-specified structure position is a bug worth surfacing loudly), the
+height-band color mapping, and both block-list builders — split out of
+<code>VoxelTerrain.tsx</code>/<code>VoxelStructure.tsx</code> specifically so this math is unit-testable without
+a browser, the same "extract pure/testable logic out of a <code>'use client'</code> r3f component"
+precedent <code>components/Model3D/Model3D.tsx</code>'s <code>toErrorMessage</code> extraction and
+<code>lib/maplibre-model-layer.ts</code>'s pure-matrix-helpers set. <code>voxel-geometry.test.ts</code> covers
+this with 14 ordinary Vitest unit tests — no WebGL, no r3f, no jsdom canvas shimming
+needed. What's <em>not</em> unit-tested this way — whether <code>&lt;Instances&gt;</code> actually issues instanced
+GL draw calls, whether the rendered pixels are visually correct — is exactly the live,
+Playwright-adjacent verification described above; jsdom has no WebGL, so <code>npm test</code>'s
+coverage of the rendering shell stops at "the right props/children are composed," by
+construction, not by oversight.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-tsx">&quot;use client&quot;;
+import dynamic from &quot;next/dynamic&quot;;
+import type { VoxelGrid } from &quot;@/lib/voxel-types&quot;;
+import sampleGrid from &quot;@/public/minecraft-samples/2806-prado/heightmap.json&quot;;
+
+// Heavy client-only WebGL viewer (@react-three/fiber's &lt;Canvas&gt;) — CLAUDE.md's
+// &quot;every heavy viewer = next/dynamic({ssr:false})&quot; convention, same as every
+// other viewer in this stack.
+const VoxelTerrainDemo = dynamic(() =&gt; import(&quot;./VoxelTerrainDemo&quot;), { ssr: false });
+
+// VoxelTerrainDemo.tsx:
+import { VoxelStructure, VoxelTerrain } from &quot;@/components/VoxelTerrain&quot;;
+const grid = sampleGrid as VoxelGrid;
+
+export default function VoxelTerrainDemo() {
+  return (
+    &lt;VoxelTerrain grid={grid} className=&quot;h-full w-full&quot;&gt;
+      &lt;VoxelStructure grid={grid} gridX={16} gridZ={16} /&gt;
+    &lt;/VoxelTerrain&gt;
+  );
+}
+</code></pre>
+<p><code>VoxelInstances</code> (the shared cube-instancing primitive) is deliberately <strong>not</strong> exported
+from <code>components/VoxelTerrain/index.ts</code> — it's an internal rendering detail, same as
+<code>Model3D.tsx</code>'s <code>toErrorMessage</code> staying un-re-exported. Only <code>VoxelTerrain</code>/
+<code>VoxelTerrainProps</code> and <code>VoxelStructure</code>/<code>VoxelStructureProps</code> are public. Both components
+are copy-portable into a standalone consumer like personal-site — everything they
+transitively import is scoped to <code>components/VoxelTerrain/</code> + <code>lib/voxel-types.ts</code>, no
+<code>app/</code> or gating dependency, same precedent as <code>components/Model3D/index.ts</code> and
+<code>components/LayerViewer/index.ts</code>.</p>
+<p>The public showcase page lives at <code>/components/voxel-terrain</code>
+(<code>app/(showcase)/components/voxel-terrain/page.tsx</code>), public/ungated, following the
+standing showcase-site pattern (see <code>.pHive/CONTEXT.md</code>). The one gated consumer is
+<code>/properties/[slug]/engine</code> — see <code>docs/components/content-engine.md</code>.</p>
+<h2 id="phase-fit">Phase fit</h2>
+<ul>
+<li><strong>This epic:</strong> <code>&lt;VoxelTerrain&gt;</code> + <code>&lt;VoxelStructure&gt;</code> — instanced-mesh blocky terrain
+  renderer, reusing <code>&lt;Model3D&gt;</code>'s r3f/drei stack (not land-overlay's harder MapLibre
+  custom-layer approach, since there's no map to composite into for a standalone voxel
+  scene).</li>
+<li><strong>Deferred, not this epic's scope:</strong> per-property real DSM-derived terrain (today, the
+  same sample 2806-prado grid is shared across every slug on the gated content-engine
+  page — see <code>docs/components/content-engine.md</code>'s note on this). Once real per-property
+  WebODM/DSM output exists, terrain would need the same per-slug real-vs-fallback
+  resolution pattern the engineering/flight-log content already has.</li>
+<li><strong>Next (per the operator's 2026-08-07 priority order):</strong> the telemetry-driven video
+  overlay epic is queued after this one; it does not extend <code>&lt;VoxelTerrain&gt;</code> or
+  <code>VoxelGrid</code> — see <code>docs/components/content-engine.md</code>'s note on <code>FlightLogEntry</code>'s
+  scope for the same anti-speculation precedent applied to that epic's own future type.</li>
+</ul>
+<h2 id="real-data-update-2806-prado-real-georeferenced-fix-story">Real data update (2806 Prado, real georeferenced-fix story)</h2>
+<p>The "Deferred, not this epic's scope" note above is now resolved for 2806-prado
+specifically: <code>public/minecraft-samples/2806-prado/heightmap.json</code> is no longer derived
+from a synthetic hillshade — it's block-pooled (32×32, mean per cell) and quantized
+directly from the operator's real, ODM-reconstructed DSM (<code>dsm.tif</code>, real elevation in
+meters, not a shading proxy). The DSM raster itself isn't duplicated into this repo as a
+second committed copy (it's a real 2.8MB geospatial file and <code>hillshade.tif</code> already
+carries its committable derived form in <code>public/layer-viewer-samples/2806-prado/</code>) — see
+<code>public/minecraft-samples/2806-prado/heightmap.test.ts</code>'s own comment for why its previous
+hillshade-correlation cross-check was removed rather than pointed at a duplicate file: that
+check no longer applies to elevation-derived heights anyway (hillshade encodes local
+slope+aspect shading, not absolute elevation — no longer the right thing to compare
+against). The statistical validations (range, real variation, spatial correlation) remain
+real, meaningful checks independent of source raster.</p>
+<p>Every OTHER slug on the gated content-engine page still shares this same sample grid — the
+per-slug real-vs-fallback resolution pattern this note used to flag as fully deferred is
+now proven for one real property, not yet generalized to arbitrary slugs.</p>
+<h3 id="v2-update">v2 update</h3>
+<p><code>heightmap.json</code> was regenerated from v2's DSM (the reconstruction that added an oblique
+orbit pass alongside the nadir grid — see <code>docs/components/layer-viewer.md</code>'s own "v2
+update" section for the full nadir-occlusion explanation). Same block-pooling/quantization
+method as before, just against a real DSM with better-resolved tree-canopy elevation —
+terrain features under tall trees are less likely to be artificially flattened by the
+smeared v1 reconstruction's height estimate.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Drone Hub is MIT licensed · <a href="https://tools.mdostal.com" rel="noopener">More tools</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/showcase.js"></script>
+      
+        <script src="../../javascripts/motion.js" type="module"></script>
+      
+    
+  </body>
+</html>

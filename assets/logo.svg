@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Drone Hub logo">
+  <style>
+    .dh-top { fill: #C2410C; }
+    .dh-mid { fill: #0F766E; }
+    .dh-base { fill: #18181B; }
+    .dh-reticle { stroke: #FFFFFF; opacity: 0.92; }
+    @media (prefers-color-scheme: dark) {
+      .dh-top { fill: #F97316; }
+      .dh-mid { fill: #2DD4BF; }
+      .dh-base { fill: #A1A1AA; }
+    }
+  </style>
+  <!-- Bottom geospatial base layer -->
+  <path class="dh-base" d="M8 43 L32 55 L56 43 V48.5 L32 60.5 L8 48.5 Z" />
+  <!-- Middle elevation / LiDAR layer -->
+  <path class="dh-mid" d="M8 33.5 L32 45.5 L56 33.5 V39 L32 51 L8 39 Z" />
+  <!-- Top orthomosaic tile -->
+  <path class="dh-top" d="M8 28 L32 16 L56 28 L32 40 Z" />
+  <!-- Subtle survey crosshair on top tile -->
+  <circle class="dh-reticle" cx="32" cy="28" r="4.25" stroke-width="1.6" />
+  <path class="dh-reticle" d="M32 21.5 V23.8 M32 32.2 V34.5 M25.5 28 H27.8 M36.2 28 H38.5" stroke-width="1.6" stroke-linecap="round" />
+  <!-- Aerial survey beacon -->
+  <rect class="dh-top" x="30.5" y="10.5" width="3" height="6" rx="1" />
+  <circle class="dh-top" cx="32" cy="7.5" r="4.5" />
+</svg>

@@ -1,0 +1,1344 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Copy-paste React component framework for drone property intelligence — maps, 3D meshes, video walkthroughs, and Minecraft terrain exporters.">
+      
+      
+      
+        <link rel="canonical" href="https://mdostal.github.io/drone-hub/components/flight-coverage-analyzer/">
+      
+      
+        <link rel="prev" href="../gallery/">
+      
+      
+        <link rel="next" href="../file-upload/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon-32.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>FlightCoverageAnalyzer - Drone Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/motion-kit.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/motion.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" content="#131316">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Drone Hub">
+  <meta property="og:title" content="FlightCoverageAnalyzer · Drone Hub">
+  <meta property="og:description" content="Copy-paste React component framework for drone property intelligence — maps, 3D meshes, video walkthroughs, and Minecraft terrain exporters.">
+  <meta property="og:url" content="https://mdostal.github.io/drone-hub/components/flight-coverage-analyzer/">
+  <meta property="og:image" content="https://mdostal.github.io/drone-hub/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Drone Hub: drop-in React components for drone property intelligence, with a layered map schematic.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#flightcoverageanalyzer-nadir-grid-overlap-judge" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Drone Hub" class="md-header__button md-logo" aria-label="Drone Hub" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Drone Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FlightCoverageAnalyzer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mdostal/drone-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdostal/drone-hub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Drone Hub" class="md-nav__button md-logo" aria-label="Drone Hub" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Drone Hub
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mdostal/drone-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdostal/drone-hub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install & Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial & 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Spatial & 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layer-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LayerViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../land-overlay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LandOverlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voxel-terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VoxelTerrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../content-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ContentEngine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minecraft-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MinecraftExport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video & Media
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Video & Media
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-tour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VideoTour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-annotator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VideoAnnotator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tour-builder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TourBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gallery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline & Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pipeline & Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlightCoverageAnalyzer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlightCoverageAnalyzer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why this exists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#real-world-validation-the-actual-prado-flight-2-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-world validation — the actual Prado flight-2 telemetry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-types-libflight-coverage-typests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data types — lib/flight-coverage-types.ts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-horizontal-fov-assumption-read-before-trusting-a-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The horizontal-FOV assumption (read before trusting a verdict)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verdict-logic-libflight-coveragetss-analyzeflightpass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verdict logic — lib/flight-coverage.ts's analyzeFlightPass()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-component-presentational-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The component — presentational only
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-deliberately-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this deliberately does NOT do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-data-publicflight-coverage-samples2806-prado-flight2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample data — public/flight-coverage-samples/2806-prado-flight2/
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-upload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FileUpload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FileList
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processing-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ProcessingStatus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why this exists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#real-world-validation-the-actual-prado-flight-2-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-world validation — the actual Prado flight-2 telemetry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-types-libflight-coverage-typests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data types — lib/flight-coverage-types.ts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-horizontal-fov-assumption-read-before-trusting-a-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The horizontal-FOV assumption (read before trusting a verdict)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verdict-logic-libflight-coveragetss-analyzeflightpass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verdict logic — lib/flight-coverage.ts's analyzeFlightPass()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-component-presentational-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The component — presentational only
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-deliberately-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this deliberately does NOT do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-data-publicflight-coverage-samples2806-prado-flight2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample data — public/flight-coverage-samples/2806-prado-flight2/
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="flightcoverageanalyzer-nadir-grid-overlap-judge"><code>&lt;FlightCoverageAnalyzer&gt;</code> — nadir-grid overlap judge</h1>
+<blockquote>
+<p>Given a set of drone flight passes (per-frame GPS + altitude telemetry), judges whether
+they constitute a photogrammetrically valid capture — a real multi-line grid with
+adequate side overlap, or a single wide-altitude pass whose footprint alone covers the
+target — with a green/amber/red verdict, instead of eyeballing a flight map. Plug-and-play,
+importable into any app, publicly showcased at <code>/components/flight-coverage-analyzer</code>.</p>
+</blockquote>
+<h2 id="why-this-exists">Why this exists</h2>
+<p>The operator flew two real nadir passes over 2806 Prado St (clip <code>0020</code> at ~66 ft AGL, clip
+<code>0022</code> at ~159 ft AGL) and asked a direct question: does this constitute a valid
+photogrammetric grid, or is there a reason the passes don't match up — and if so, "we need
+something to just say it didn't happen." A visual "looks like heavy overlap" read of a
+flight-log map isn't a real answer to that. This component is the "internal viewing and
+judging" toolset the operator asked for: a real, computed verdict instead of a guess.</p>
+<p><strong>Market check (done before building):</strong> no standalone, lightweight overlap-checker exists
+that works from a raw GPS track/flight log alone — WebODM and Pix4D both only produce a
+coverage/quality report <em>after</em> a full (hours-long) reconstruction run, and there's no
+pre-flight or post-flight-log-only equivalent to piggyback on. Building this was the right
+call, not a reflex.</p>
+<h2 id="real-world-validation-the-actual-prado-flight-2-telemetry">Real-world validation — the actual Prado flight-2 telemetry</h2>
+<p>This isn't a hypothetical. The sample data shipped with this component IS the operator's
+real flight-2 GPS/altitude track (extracted via <code>exiftool -ee -n -AbsoluteAltitude
+-GPSLatitude -GPSLongitude</code> from the DJI Mini 5 Pro's embedded <code>djmd</code> MP4 metadata track —
+see <code>/pipeline/README.md</code> for that extraction step), used with the operator's <strong>explicit
+permission</strong> ("that is my property data, that is fine" — full release rights, unlike the
+separate real-estate-shoot photos covered by CLAUDE.md's stricter release-forms rule).</p>
+<p>Running the real telemetry through this component's logic gives:</p>
+<ul>
+<li><strong>Low pass (<code>0020</code>, ~66 ft / 20 m AGL):</strong> 3 detected lawnmower legs, side overlap of
+  <strong>74.1%</strong> and <strong>64.6%</strong>. The second figure is a hair under the 65%-industry-floor default
+  — a genuine borderline case (well within the horizontal-FOV estimate's own margin of
+  error), not a clean pass. The tool reports this honestly as <code>grid-insufficient-overlap</code>
+  rather than rounding up.</li>
+<li><strong>High pass (<code>0022</code>, ~159 ft / 48 m AGL):</strong> 1 detected leg (a single line, not a grid) —
+  but its estimated ground footprint (~72 m) comfortably exceeds the property's real short
+  dimension (~20 m, itself the low pass's own cross-track extent), so a single line is
+  legitimately sufficient coverage at that altitude. Verdict: <code>single-pass-covers-target</code>.</li>
+</ul>
+<p><strong>Bottom line for the real flight:</strong> photogrammetrically sound. The one real risk both the
+operator's own flight notes and this analysis agree on is canopy occlusion from the
+property's large tree — a coverage gap no flight geometry fixes, not a grid-validity
+problem.</p>
+<h2 id="the-data-types-libflight-coverage-typests">The data types — <code>lib/flight-coverage-types.ts</code></h2>
+<pre><code class="language-ts">export interface FlightTelemetryPoint {
+  timestampMs: number;
+  lat: number;
+  lon: number;
+  /** absolute/MSL altitude in meters -- the only altitude field the Mini 5
+   *  Pro's embedded track actually carries (no barometric-relative field). */
+  altitudeMeters: number;
+}
+
+export interface FlightPass {
+  id: string;
+  label: string;
+  points: FlightTelemetryPoint[];
+}
+
+export interface CoverageAnalysisOptions {
+  groundRefMeters: number;
+  horizontalFovDeg?: number;   // default 73 -- DOCUMENTED ASSUMPTION, see below
+  minSideOverlapPct?: number;  // default 65
+  targetWidthMeters?: number;  // single-line passes only; omit -&gt; &quot;inconclusive&quot;
+}
+</code></pre>
+<p>This component consumes <strong>already-extracted</strong> telemetry — it does not parse video or run
+<code>exiftool</code> itself. Raw-footage extraction is a real, non-trivial dependency (<code>exiftool</code>,
+CLI/subprocess work) that belongs in <code>/pipeline</code> (documentation-only today, matching the
+existing WebODM-mapping precedent in <code>/pipeline/README.md</code>), never in the bundle.</p>
+<h2 id="the-horizontal-fov-assumption-read-before-trusting-a-verdict">The horizontal-FOV assumption (read before trusting a verdict)</h2>
+<p>Ground footprint width is estimated from altitude and the DJI Mini 5 Pro's wide-camera
+horizontal FOV — a value not directly embedded in the telemetry track, so it's a
+<strong>documented, overridable assumption</strong> (<code>horizontalFovDeg</code>, default 73°, the commonly cited
+figure for the Mini 5 Pro's ~24mm-equivalent wide lens), not a measured constant. A verdict
+that lands within a percentage point or two of a threshold (like the real 64.6%-vs-65% low
+pass above) should be read as "borderline, worth a second look" — not a hard fail. Pass a
+real value if you have exact camera specs for a different drone.</p>
+<h2 id="verdict-logic-libflight-coveragetss-analyzeflightpass">Verdict logic — <code>lib/flight-coverage.ts</code>'s <code>analyzeFlightPass()</code></h2>
+<p>Pure function, no I/O:</p>
+<ol>
+<li><strong>Project lat/lon to local ENU meters</strong> (equirectangular approximation, fine at
+   single-property scale).</li>
+<li><strong>Detect legs</strong> — split the track on heading reversals (a real lawnmower grid line ends
+   where the drone turns &gt; ~70° to start the next line). 1 leg = a single pass; 2+ legs = a
+   candidate grid.</li>
+<li><strong>2+ legs → grid path.</strong> Compute each leg's perpendicular offset from the first leg's
+   line, derive inter-leg spacing, estimate footprint width from mean AGL, and compute
+   side-overlap % per adjacent pair. Verdict is <code>grid-ok</code> if the <em>worst</em> pair clears
+   <code>minSideOverlapPct</code>, else <code>grid-insufficient-overlap</code> — the conservative floor is what
+   flags "may not match up."</li>
+<li><strong>1 leg → single-pass path.</strong> Without a <code>targetWidthMeters</code>, the verdict is
+   <code>single-pass-inconclusive</code> (a real "can't judge this without more info" answer, not a
+   guessed pass/fail). With one supplied, footprint-vs-target directly decides
+   <code>single-pass-covers-target</code> or <code>single-pass-insufficient-target</code>.</li>
+<li><strong>No points → <code>no-data</code>.</strong></li>
+</ol>
+<h2 id="the-component-presentational-only">The component — presentational only</h2>
+<p><code>&lt;FlightCoverageAnalyzer passes={...} options={...} /&gt;</code> renders one card per pass: a
+green/amber/red verdict badge, a top-down SVG plot of the detected legs (so "internal
+viewing" is literal, not just a table of numbers), mean AGL, leg count, estimated footprint
+width, and per-leg-pair overlap %, plus a legend explaining the three verdict colors. All
+math happens in <code>analyzeFlightPass()</code>; the component is a pure renderer of its output — no
+fetch, no upload, no auth, matching every other component's scope-boundary discipline (see
+CLAUDE.md's "Scope boundary" section).</p>
+<h2 id="what-this-deliberately-does-not-do">What this deliberately does NOT do</h2>
+<ul>
+<li><strong>No raw-video/telemetry parsing.</strong> That's <code>/pipeline</code>'s job (documentation-only today).</li>
+<li><strong>No property-boundary inference.</strong> <code>targetWidthMeters</code> is caller-supplied (e.g. from a
+  real parcel boundary, or left <code>undefined</code> for an honest "inconclusive" rather than a
+  guessed verdict).</li>
+<li><strong>No forward-overlap (along-track) calculation.</strong> Continuous 4K/60fps video sampled at
+  even 1fps for photogrammetry already gives near-total forward overlap by construction of
+  a continuous flight at any reasonable speed — side overlap between distinct lines is the
+  real failure mode this tool targets, per the operator's own question ("if there is a
+  reason they don't match up").</li>
+<li><strong>No real ODM/Pix4D run.</strong> This is a pre-reconstruction sanity check, not a replacement
+  for actually running the photogrammetry pipeline — see <code>/pipeline/README.md</code>.</li>
+</ul>
+<h2 id="sample-data-publicflight-coverage-samples2806-prado-flight2">Sample data — <code>public/flight-coverage-samples/2806-prado-flight2/</code></h2>
+<p><code>low-pass.json</code> (797 real telemetry points, clip <code>0020</code>), <code>high-pass.json</code> (254 real
+points, clip <code>0022</code>), and <code>manifest.json</code> (provenance note). Full resolution, not
+subsampled — an earlier subsampled version of this same data merged two of the low pass's
+3 real legs into 2 in leg-detection, silently changing the computed verdict. Full-resolution
+telemetry is what the real extraction pipeline produces anyway, so this is also the
+representative case for a real consumer, not just a demo-accuracy nicety.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Drone Hub is MIT licensed · <a href="https://tools.mdostal.com" rel="noopener">More tools</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/showcase.js"></script>
+      
+        <script src="../../javascripts/motion.js" type="module"></script>
+      
+    
+  </body>
+</html>
