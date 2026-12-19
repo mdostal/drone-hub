@@ -8,9 +8,8 @@ theme:
   name: material
   logo: assets/logo.svg
   favicon: assets/favicon-32.png
-  font:
-    text: Inter
-    code: JetBrains Mono
+  font: false
+  custom_dir: overrides
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -34,9 +33,16 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/motion-kit.css
+  - stylesheets/motion.css
 
 extra_javascript:
   - javascripts/showcase.js
+  - path: javascripts/motion.js
+    type: module
+
+copyright: >-
+  Drone Hub is MIT licensed · <a href="https://tools.mdostal.com" rel="noopener">More tools</a>
 
 nav:
   - Home: index.md

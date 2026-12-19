@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <meta name="theme-color" content="#131316">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Drone Hub">
+  <meta property="og:title" content="{{ page.title if page and page.title else config.site_name }}{% if page and not page.is_homepage %} · Drone Hub{% endif %}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Drone Hub: drop-in React components for drone property intelligence, with a layered map schematic.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="{{ 'assets/fonts/inter-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+{% endblock %}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { runThemeWipe } from "@/lib/theme-wipe";
 
 type Theme = "dark" | "light";
 
@@ -28,40 +29,8 @@ export function ThemeToggle() {
     const current: Theme =
       theme ?? (window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark");
     const next: Theme = current === "dark" ? "light" : "dark";
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const doc = document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
-    };
-
-    if (!reduced && typeof doc.startViewTransition === "function") {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const x = e.clientX || rect.left + rect.width / 2;
-      const y = e.clientY || rect.top + rect.height / 2;
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-      const vt = doc.startViewTransition(() => applyTheme(next));
-      vt.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 380,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              pseudoElement: "::view-transition-new(root)",
-            },
-          );
-        })
-        .catch(() => {});
-    } else {
-      applyTheme(next);
-    }
+    // The dostal-tools motion kit's wipe; reduced motion (OS or data-motion) just changes the theme.
+    runThemeWipe(() => applyTheme(next), e);
   }
 
   const isLight = theme === "light";

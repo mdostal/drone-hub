@@ -144,15 +144,17 @@ canvas {
   animation: dh-check-draw 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* View-transition dark-mode wipe (motion-kit dark-mode wipe, reduced-motion safe) */
-::view-transition-old(root),
-::view-transition-new(root) {
+/* Dark-mode wipe (dostal-tools motion kit): the new theme spreads from the toggle; the circle is animated from JS. */
+html.mk-wiping::view-transition-old(root),
+html.mk-wiping::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-
-::view-transition-new(root) {
-  z-index: 9999;
+html.mk-wiping::view-transition-old(root) {
+  z-index: 0;
+}
+html.mk-wiping::view-transition-new(root) {
+  z-index: 1;
 }
 
 @keyframes dh-card-in {
