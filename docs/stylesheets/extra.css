@@ -546,7 +546,8 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   text-underline-offset: 0.3em;
 }
 .dh-jump a:hover { text-decoration-color: var(--dh-accent); color: var(--dh-accent); }
-.dh-stat strong .mk-odo { vertical-align: top; }
+/* The rolling number is spans inside the strong: keep the strong's type, not the caption's. */
+.dh-stat strong span { color: inherit; font-size: inherit; }
 
 /* Scroll reveal (motion.js adds rv-wait only below the fold, and never under reduced motion) */
 .rv-wait { opacity: 0; transform: translateY(14px); }
