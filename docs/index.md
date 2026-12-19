@@ -24,7 +24,7 @@ hide:
         <a class="dh-btn-secondary" href="https://github.com/mdostal/drone-hub">View on GitHub</a>
       </div>
       <div class="dh-stat-row" aria-label="Framework highlights">
-        <div class="dh-stat"><strong>14</strong><span>Components</span></div>
+        <div class="dh-stat"><strong data-roll-from="00">14</strong><span>Components</span></div>
         <div class="dh-stat"><strong>MIT</strong><span>Copy-paste React</span></div>
         <div class="dh-stat"><strong>0 SaaS</strong><span>100% Client-side</span></div>
       </div>
@@ -54,8 +54,14 @@ hide:
     </div>
   </section>
 
+  <nav class="dh-jump" aria-label="On this page">
+    <a href="#components">Components</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#quickstart">60-second install</a>
+  </nav>
+
   <!-- 2. INTERACTIVE COMPONENT PREVIEW -->
-  <section aria-label="Interactive Component Preview">
+  <section id="preview" aria-label="Interactive Component Preview" data-reveal>
     <div class="dh-section-head">
       <h2>Interactive Component Preview</h2>
       <p class="dh-section-sub">Use tabs or Left/Right arrow keys to inspect the 5 flagship viewers.</p>
@@ -187,7 +193,7 @@ import { buildSchematicBytes } from "@/lib/minecraft-schematic";
   </section>
 
   <!-- 3. ALL 14 SHIPPED COMPONENTS (COMPACT SCANNABLE MATRIX) -->
-  <section aria-label="All 14 shipped components">
+  <section id="components" aria-label="All 14 shipped components" data-reveal>
     <div class="dh-section-head">
       <h2>All 14 Shipped Components</h2>
       <p class="dh-section-sub">Every viewer and primitive in <code>@dostal/framework</code> — zero hidden modules.</p>
@@ -224,7 +230,7 @@ import { buildSchematicBytes } from "@/lib/minecraft-schematic";
   </section>
 
   <!-- 4. ARCHITECTURE & SECURITY BOUNDARY -->
-  <section aria-label="Architecture and Security Boundary">
+  <section id="architecture" aria-label="Architecture and Security Boundary" data-reveal>
     <div class="dh-section-head">
       <h2>Architecture &amp; Security Boundary</h2>
       <p class="dh-section-sub">Own the client viewer; run photogrammetry wherever compute is cheapest.</p>
@@ -250,7 +256,7 @@ import { buildSchematicBytes } from "@/lib/minecraft-schematic";
   </section>
 
   <!-- 5. 60-SECOND INSTALL & QUICKSTART -->
-  <section id="quickstart" aria-label="Install and Quickstart">
+  <section id="quickstart" aria-label="Install and Quickstart" data-reveal>
     <div class="dh-section-head">
       <h2>60-Second Install</h2>
       <p class="dh-section-sub">Clone the live showcase or copy individual components straight into your app.</p>

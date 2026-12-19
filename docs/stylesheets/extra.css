@@ -1,3 +1,8 @@
+/* Self-hosted variable fonts (SIL OFL 1.1, see assets/fonts/*-OFL.txt): no third-party request on first paint. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
+:root { --md-text-font: "Inter", system-ui, sans-serif; --md-code-font: "JetBrains Mono", ui-monospace, monospace; }
+
 /* Drone Hub Brand Tokens for MkDocs Material — verified WCAG AA in light & dark */
 :root,
 [data-md-color-scheme="default"] {
@@ -508,10 +513,47 @@
   color: var(--dh-fg);
 }
 
-/* Respect reduced motion */
+/* Respect reduced motion: the OS setting, or <html data-motion="reduce"> */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
 }
+html[data-motion="reduce"] { scroll-behavior: auto !important; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+/* Motion tokens for the dostal-tools motion kit (motion-kit.css is loaded after this file) are set in motion.css. */
+
+/* Jump links under the hero */
+.dh-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-size: 0.86rem;
+}
+.dh-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--dh-fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--dh-border);
+  text-underline-offset: 0.3em;
+}
+.dh-jump a:hover { text-decoration-color: var(--dh-accent); color: var(--dh-accent); }
+.dh-stat strong .mk-odo { vertical-align: top; }
+
+/* Scroll reveal (motion.js adds rv-wait only below the fold, and never under reduced motion) */
+.rv-wait { opacity: 0; transform: translateY(14px); }
+.rv-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--mk-slow) var(--mk-ease-out), transform var(--mk-slow) var(--mk-ease-out);
+}
+@media (prefers-reduced-motion: reduce) { .rv-wait { opacity: 1; transform: none; } }
+html[data-motion="reduce"] .rv-wait { opacity: 1; transform: none; }
